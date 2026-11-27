@@ -18,6 +18,11 @@ Copy-Item "$env:SystemRoot\System32\LogFiles\Firewall\pfirewall.log" .\logs\ -Fo
 
 Não há bibliotecas externas para instalar.
 
+## Interface no navegador
+
+Dois cliques em `Abrir Bolivar Janela.bat`. A página abre só neste computador; fechar a
+janela preta encerra o Bolívar. Os arquivos são `app/web.py` e `app/web.html`.
+
 ## Verificar o computador
 
 No chat: `/diagnostico`. Consulta firewall, antivírus, Área de Trabalho Remota,
@@ -47,6 +52,6 @@ Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
 
 Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, tratamento de erros e análise do log do firewall.
 
-Ainda não existe: análise de pacotes, monitoramento, automações e interface. Do
+Ainda não existe: análise de pacotes, monitoramento, automações e voz. Do
 bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis` e
 `system_diagnostics` são aplicados pelo código.
