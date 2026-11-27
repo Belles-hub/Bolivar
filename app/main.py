@@ -1,0 +1,131 @@
+"""Ponto de entrada do Bolívar Trask: um chat no terminal."""
+
+import sys
+
+from analyzer import AnalysisError, build_question, summarize
+from config import ConfigError, load_env, load_settings
+from context import build_system_prompt
+from diagnostic import DiagnosticError, collect, report
+from logger import setup_logger
+from providers import ProviderError, get_provider
+
+
+def prepare_analysis(path, settings, log):
+    """Devolve a pergunta a enviar ao modelo, ou None se não for para enviar."""
+    permissions = settings.get("permissions", {})
+    for name in ("read_logs", "network_analysis"):
+        if permissions.get(name) is not True:
+            print(f"Recusado: a permissão '{name}' está desligada no settings.json")
+            return None
+    if not path:
+        print("Uso: /analisar caminho\\do\\pfirewall.log")
+        return None
+    try:
+        summary = summarize(path)
+    except AnalysisError as error:
+        log.error("%s", error)
+        print(f"Erro: {error}")
+        return None
+
+    print(f"\nIsto será enviado ao provedor '{settings['ai']['provider']}':\n\n{summary}")
+    try:
+        reply = input("\nEnviar? (s/N): ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        reply = ""
+    if reply not in ("s", "sim"):
+        print("Cancelado. Nada foi enviado.")
+        return None
+    return build_question(summary)
+
+
+HELP = """
+O QUE VOCÊ PODE FAZER
+
+/diagnostico
+    Verifica firewall, antivírus, controle remoto e rede.
+    Só consulta, não muda nada e não envia o resultado à IA.
+
+/analisar logs\\pfirewall.log
+    Resume o que o firewall barrou. Mostra o resumo antes e só
+    envia à IA se você responder s. O arquivo precisa ser copiado
+    antes (o modo de copiar está no README).
+
+/ajuda
+    Mostra esta lista.
+
+sair
+    Fecha o programa.
+
+Você também pode escrever uma pergunta normal. O que você escrever é enviado à IA,
+então não digite senhas.
+"""
+
+
+def run_diagnostic(settings, log):
+    """Mostra a verificação na tela. Nada é enviado ao provedor de IA."""
+    if settings.get("permissions", {}).get("system_diagnostics") is not True:
+        print("Recusado: a permissão 'system_diagnostics' está desligada no settings.json")
+        return
+    print("\nVerificando, aguarde...")
+    try:
+        print("\n" + report(collect()))
+    except DiagnosticError as error:
+        log.error("%s", error)
+        print(f"Erro: {error}")
+
+
+def main():
+    log = setup_logger()
+    try:
+        load_env()
+        settings = load_settings()
+        ask = get_provider(settings["ai"]["provider"])
+    except (ConfigError, ProviderError) as error:
+        log.error("Falha ao iniciar: %s", error)
+        print(f"Erro: {error}")
+        return 1
+
+    bot = settings["bot"]
+    log.info("Iniciado v%s com %s", bot["version"], settings["ai"]["model"])
+    print(f"{bot['name']} v{bot['version']} (digite /ajuda para ver o que fazer, ou 'sair' para encerrar)")
+
+    # O histórico fica só na memória e o conteúdo da conversa não vai para o log.
+    messages = [{"role": "system", "content": build_system_prompt(settings)}]
+    while True:
+        try:
+            text = input("\nVocê: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if text.lower() in ("sair", "exit"):
+            break
+        if not text:
+            continue
+        command, _, argument = text.partition(" ")
+        if command.lower() == "/ajuda":
+            print(HELP)
+            continue
+        if command.lower() in ("/diagnostico", "/diagnóstico"):
+            run_diagnostic(settings, log)
+            continue
+        if command.lower() == "/analisar":
+            text = prepare_analysis(argument.strip().strip("\"'"), settings, log)
+            if text is None:
+                continue
+
+        messages.append({"role": "user", "content": text})
+        try:
+            answer = ask(messages, settings["ai"])
+        except ProviderError as error:
+            messages.pop()
+            log.error("%s", error)
+            print(f"Erro: {error}")
+            continue
+        messages.append({"role": "assistant", "content": answer})
+        print(f"\nBolívar: {answer}")
+
+    log.info("Encerrado")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

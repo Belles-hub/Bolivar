@@ -1,0 +1,52 @@
+# Bolívar Trask
+
+Private AI System: assistente pessoal de IA com foco em segurança defensiva de redes.
+Versão 0.1.0.
+
+## Como executar (Windows, PowerShell)
+
+1. Coloque sua chave do Groq em `.env` (`GROQ_API_KEY=...`).
+2. Na pasta do projeto: `.\.venv\Scripts\python.exe app\main.py`
+
+Ou dê dois cliques em `Abrir Bolivar.bat`. No chat, `/ajuda` lista os comandos.
+
+Para copiar o log do firewall (PowerShell como administrador, na pasta do projeto):
+
+```powershell
+Copy-Item "$env:SystemRoot\System32\LogFiles\Firewall\pfirewall.log" .\logs\ -Force
+```
+
+Não há bibliotecas externas para instalar.
+
+## Verificar o computador
+
+No chat: `/diagnostico`. Consulta firewall, antivírus, Área de Trabalho Remota,
+tipo de rede e serviços de banco de dados. Não altera nada e não envia o resultado.
+Exige `system_diagnostics` no `settings.json`.
+
+## Analisar o log do firewall
+
+No chat: `/analisar examples\pfirewall_exemplo.log` (dados inventados) ou o caminho
+do seu `pfirewall.log`. O resumo, com IPs mascarados, é mostrado e só é enviado se
+você confirmar. Exige `read_logs` e `network_analysis` no `settings.json`.
+
+Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
+
+## Estrutura
+
+- `app/analyzer.py`: resumo do log do firewall
+- `app/diagnostic.py`: verificação do computador (só consulta)
+
+- `app/main.py`: ponto de entrada (chat no terminal)
+- `app/config.py`: lê `config/settings.json` e `.env`
+- `app/context.py`: identidade e diretrizes enviadas ao modelo
+- `app/logger.py`: logs em `logs/bolivar.log`
+- `app/providers/`: integração com provedores de IA
+
+## O que existe e o que não existe
+
+Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, tratamento de erros e análise do log do firewall.
+
+Ainda não existe: análise de pacotes, monitoramento, automações e interface. Do
+bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis` e
+`system_diagnostics` são aplicados pelo código.
