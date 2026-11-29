@@ -19,6 +19,7 @@ from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
 from monitor import check_news
+from permissions import PermissionDenied, audit, require
 from providers import ProviderError, get_provider
 
 PAGE = ROOT / "app" / "web.html"
@@ -47,11 +48,6 @@ class Assistant:
         self.pending = None
         self.lock = threading.Lock()
 
-    def _require(self, *names):
-        for name in names:
-            if self.settings.get("permissions", {}).get(name) is not True:
-                raise Refused(f"Recusado: a permissão '{name}' está desligada no settings.json")
-
     def _talk(self, text):
         with self.lock:
             messages = [*self.messages, {"role": "user", "content": text}]
@@ -60,16 +56,18 @@ class Assistant:
         return {"answer": answer}
 
     def diagnostic(self, _data):
-        self._require("system_diagnostics")
+        require(self.settings, "system_diagnostics")
+        audit("executado: diagnóstico do computador")
         return {"text": report(collect())}
 
     def news(self, _data):
-        self._require("read_logs", "network_analysis")
+        require(self.settings, "read_logs", "network_analysis")
+        audit("executado: novidades do firewall")
         with self.lock:
             return {"text": check_news()}
 
     def preview(self, data):
-        self._require("read_logs", "network_analysis")
+        require(self.settings, "read_logs", "network_analysis")
         path = LOG_FILES.get(data.get("source"))
         if path is None:
             raise Refused("Arquivo não reconhecido")
@@ -80,12 +78,19 @@ class Assistant:
         return {"id": self.pending[0], "summary": summary, "copied": age}
 
     def send(self, data):
-        self._require("read_logs", "network_analysis")
+        require(self.settings, "read_logs", "network_analysis")
         if not self.pending or data.get("id") != self.pending[0]:
             raise Refused("Gere o resumo de novo antes de enviar")
+        audit("autorizado: envio do resumo do firewall")
         result = self._talk(build_question(self.pending[1]))
         self.pending = None
         return result
+
+    def cancel(self, _data):
+        if self.pending:
+            audit("cancelado: envio do resumo do firewall")
+            self.pending = None
+        return {}
 
     def chat(self, data):
         text = str(data.get("text", "")).strip()
@@ -100,6 +105,7 @@ def create_server(assistant, token, port=0):
         "/api/novidades": assistant.news,
         "/api/resumo": assistant.preview,
         "/api/enviar": assistant.send,
+        "/api/cancelar": assistant.cancel,
         "/api/conversa": assistant.chat,
     }
 
@@ -150,7 +156,7 @@ def create_server(assistant, token, port=0):
                 result = action(data)
             except ValueError:
                 return self._json(400, {"error": "Pedido inválido"})
-            except (Refused, AnalysisError, DiagnosticError, ProviderError) as error:
+            except (Refused, PermissionDenied, AnalysisError, DiagnosticError, ProviderError) as error:
                 assistant.log.error("%s", error)
                 return self._json(400, {"error": str(error)})
             self._json(200, result)

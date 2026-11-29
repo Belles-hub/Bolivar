@@ -52,6 +52,7 @@ Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
 - `app/config.py`: lê `config/settings.json` e `.env`
 - `app/context.py`: identidade e diretrizes enviadas ao modelo
 - `app/logger.py`: logs em `logs/bolivar.log`
+- `app/permissions.py`: permissões e auditoria (linhas `AUDITORIA` no log, sem conteúdo)
 - `app/providers/`: integração com provedores de IA
 
 ## O que existe e o que não existe

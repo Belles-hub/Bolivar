@@ -8,16 +8,17 @@ from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
 from monitor import check_news
+from permissions import PermissionDenied, audit, require
 from providers import ProviderError, get_provider
 
 
 def prepare_analysis(path, settings, log):
     """Devolve a pergunta a enviar ao modelo, ou None se não for para enviar."""
-    permissions = settings.get("permissions", {})
-    for name in ("read_logs", "network_analysis"):
-        if permissions.get(name) is not True:
-            print(f"Recusado: a permissão '{name}' está desligada no settings.json")
-            return None
+    try:
+        require(settings, "read_logs", "network_analysis")
+    except PermissionDenied as error:
+        print(error)
+        return None
     if not path:
         print("Uso: /analisar caminho\\do\\pfirewall.log")
         return None
@@ -34,8 +35,10 @@ def prepare_analysis(path, settings, log):
     except (EOFError, KeyboardInterrupt):
         reply = ""
     if reply not in ("s", "sim"):
+        audit("cancelado: envio do resumo do firewall")
         print("Cancelado. Nada foi enviado.")
         return None
+    audit("autorizado: envio do resumo do firewall")
     return build_question(summary)
 
 
@@ -68,9 +71,12 @@ então não digite senhas.
 
 def run_diagnostic(settings, log):
     """Mostra a verificação na tela. Nada é enviado ao provedor de IA."""
-    if settings.get("permissions", {}).get("system_diagnostics") is not True:
-        print("Recusado: a permissão 'system_diagnostics' está desligada no settings.json")
+    try:
+        require(settings, "system_diagnostics")
+    except PermissionDenied as error:
+        print(error)
         return
+    audit("executado: diagnóstico do computador")
     print("\nVerificando, aguarde...")
     try:
         print("\n" + report(collect()))
@@ -81,10 +87,12 @@ def run_diagnostic(settings, log):
 
 def run_news(settings, log):
     """Mostra o que há de novo no log. Nada é enviado ao provedor de IA."""
-    for name in ("read_logs", "network_analysis"):
-        if settings.get("permissions", {}).get(name) is not True:
-            print(f"Recusado: a permissão '{name}' está desligada no settings.json")
-            return
+    try:
+        require(settings, "read_logs", "network_analysis")
+    except PermissionDenied as error:
+        print(error)
+        return
+    audit("executado: novidades do firewall")
     try:
         print("\n" + check_news())
     except (AnalysisError, OSError) as error:

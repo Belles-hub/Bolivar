@@ -147,6 +147,7 @@
     $("confirm").hidden = true;
     $("answerOut").textContent = "";
     show($("answerOut"), "Nada foi enviado.");
+    call("/api/cancelar").catch(() => {});
   };
 
   $("ask").onclick = () => {
