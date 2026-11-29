@@ -19,6 +19,7 @@
     "read_logs": true,
     "network_analysis": true,
     "system_diagnostics": true,
+    "memory": true,
     "execute_commands": false,
     "modify_system": false,
     "autonomous_actions": false

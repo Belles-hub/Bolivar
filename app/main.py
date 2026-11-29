@@ -7,6 +7,7 @@ from config import ConfigError, load_env, load_settings
 from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
+from memory import MemoryStoreError, forget, listing, load, remember, with_memory
 from monitor import check_news
 from permissions import PermissionDenied, audit, require
 from providers import ProviderError, get_provider
@@ -30,6 +31,8 @@ def prepare_analysis(path, settings, log):
         return None
 
     print(f"\nIsto será enviado ao provedor '{settings['ai']['provider']}':\n\n{summary}")
+    if settings.get("permissions", {}).get("memory") is True:
+        print("\n(As anotações do /memoria, se houver, vão junto.)")
     try:
         reply = input("\nEnviar? (s/N): ").strip().lower()
     except (EOFError, KeyboardInterrupt):
@@ -57,6 +60,13 @@ O QUE VOCÊ PODE FAZER
 /novidades
     Mostra o que apareceu de novo no log do firewall desde a última vez.
     Não envia nada à IA.
+
+/lembrar texto
+    Guarda uma anotação para as próximas conversas. As anotações são enviadas
+    à IA junto com cada pergunta, então não guarde senhas.
+
+/memoria
+    Mostra o que está guardado. Para apagar: /esquecer número
 
 /ajuda
     Mostra esta lista.
@@ -100,6 +110,22 @@ def run_news(settings, log):
         print(f"Erro: {error}")
 
 
+def run_memory(command, argument, settings, log):
+    """Trata /lembrar, /esquecer e /memoria."""
+    try:
+        if command == "/lembrar":
+            remember(settings, argument)
+            print("Anotado.")
+        elif command == "/esquecer":
+            forget(settings, argument.strip())
+            print("Apagado. Reabra o Bolívar para tirar também da conversa atual.")
+        else:
+            print(listing(load()))
+    except (MemoryStoreError, PermissionDenied) as error:
+        log.error("%s", error)
+        print(error)
+
+
 def main():
     log = setup_logger()
     try:
@@ -127,6 +153,9 @@ def main():
         if not text:
             continue
         command, _, argument = text.partition(" ")
+        if command.lower() in ("/lembrar", "/esquecer", "/memoria", "/memória"):
+            run_memory(command.lower(), argument, settings, log)
+            continue
         if command.lower() == "/novidades":
             run_news(settings, log)
             continue
@@ -143,8 +172,8 @@ def main():
 
         messages.append({"role": "user", "content": text})
         try:
-            answer = ask(messages, settings["ai"])
-        except ProviderError as error:
+            answer = ask(with_memory(messages, settings), settings["ai"])
+        except (ProviderError, MemoryStoreError) as error:
             messages.pop()
             log.error("%s", error)
             print(f"Erro: {error}")

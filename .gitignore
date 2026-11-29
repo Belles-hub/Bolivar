@@ -1,4 +1,5 @@
 .env
 logs/
+memory/
 .venv/
 __pycache__/

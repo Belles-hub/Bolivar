@@ -35,6 +35,13 @@ Exige `system_diagnostics` no `settings.json`.
 log com o que já foi visto (guardado em `logs/referencia.json`, que contém endereços
 IP). Não é vigilância em tempo real.
 
+## Memória
+
+`/lembrar texto`, `/memoria` e `/esquecer número` no chat, ou a parte "Memória" na
+página. Nada é guardado sozinho. As anotações ficam em `memory/memoria.json`, em texto
+simples, e são enviadas ao provedor de IA junto com cada pergunta: não guarde senhas.
+Exige `memory` no `settings.json`. A conversa em si não é salva.
+
 ## Analisar o log do firewall
 
 No chat: `/analisar examples\pfirewall_exemplo.log` (dados inventados) ou o caminho
@@ -51,14 +58,15 @@ Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
 - `app/main.py`: ponto de entrada (chat no terminal)
 - `app/config.py`: lê `config/settings.json` e `.env`
 - `app/context.py`: identidade e diretrizes enviadas ao modelo
+- `app/memory.py`: anotações que o usuário manda guardar
 - `app/logger.py`: logs em `logs/bolivar.log`
 - `app/permissions.py`: permissões e auditoria (linhas `AUDITORIA` no log, sem conteúdo)
 - `app/providers/`: integração com provedores de IA
 
 ## O que existe e o que não existe
 
-Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, tratamento de erros e análise do log do firewall.
+Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, auditoria, tratamento de erros, memória de anotações e análise do log do firewall.
 
-Ainda não existe: análise de pacotes, monitoramento em tempo real, automações e voz. Do
-bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis` e
-`system_diagnostics` são aplicados pelo código.
+Ainda não existe: tarefas, alertas com histórico, análise de pacotes, monitoramento em tempo real, automações e voz. Do
+bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis`,
+`system_diagnostics` e `memory` são aplicados pelo código.

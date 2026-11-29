@@ -20,8 +20,8 @@
            margin:0 8px 8px 0; background:var(--green); color:var(--bg); border:1px solid var(--green); }
   button.second { background:transparent; color:var(--green); }
   button:disabled { opacity:.4; cursor:wait; }
-  button:focus-visible, textarea:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
-  textarea { width:100%; font:inherit; background:var(--bg); color:var(--text);
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+  input, textarea { width:100%; font:inherit; background:var(--bg); color:var(--text);
              border:1px solid var(--line); border-radius:6px; padding:10px; resize:vertical; }
   .out { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:8px; }
   .out:empty { display:none; }
@@ -66,6 +66,19 @@
     <textarea id="question" rows="3" maxlength="4000" aria-label="Sua pergunta"
               placeholder="Escreva sua pergunta"></textarea>
     <button id="ask">Perguntar</button>
+  </section>
+
+  <section>
+    <h2>4. Memória</h2>
+    <p>Só guarda o que você mandar. As anotações vão para a IA junto com cada pergunta
+       ou resumo enviado. Não guarde senhas.</p>
+    <input id="note" maxlength="300" aria-label="Anotação" placeholder="O que devo lembrar?">
+    <button id="save">Guardar</button>
+    <button id="list" class="second">Ver anotações</button>
+    <input id="number" type="number" min="1" aria-label="Número da anotação a apagar"
+           placeholder="Número para apagar">
+    <button id="erase" class="second">Apagar</button>
+    <div id="memoryOut" class="out" aria-live="polite"></div>
   </section>
 </main>
 <script>
@@ -149,6 +162,18 @@
     show($("answerOut"), "Nada foi enviado.");
     call("/api/cancelar").catch(() => {});
   };
+
+  function memory(button, path, data, field) {
+    run(button, $("memoryOut"), async () => {
+      $("memoryOut").textContent = "";
+      show($("memoryOut"), (await call(path, data)).text);
+      if (field) field.value = "";
+    });
+  }
+  $("save").onclick = () => memory($("save"), "/api/lembrar", { text: $("note").value }, $("note"));
+  $("list").onclick = () => memory($("list"), "/api/memoria");
+  $("erase").onclick = () =>
+    memory($("erase"), "/api/esquecer", { number: $("number").value }, $("number"));
 
   $("ask").onclick = () => {
     const text = $("question").value.trim();

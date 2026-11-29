@@ -18,6 +18,7 @@ from config import ROOT, ConfigError, load_env, load_settings
 from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
+from memory import MemoryStoreError, forget, listing, load, remember, with_memory
 from monitor import check_news
 from permissions import PermissionDenied, audit, require
 from providers import ProviderError, get_provider
@@ -42,7 +43,7 @@ class Assistant:
         self.settings, self.ask, self.log = settings, ask, log
         prompt = build_system_prompt(settings) + (
             "O usuário está na versão em página, onde não há comandos: no lugar deles, "
-            "indique os botões 'Verificar agora', 'Meu computador' e 'O que mudou?'."
+            "indique os botões 'Verificar agora', 'Meu computador' e 'O que mudou?' e a parte 'Memória'."
         )
         self.messages = [{"role": "system", "content": prompt}]
         self.pending = None
@@ -51,7 +52,7 @@ class Assistant:
     def _talk(self, text):
         with self.lock:
             messages = [*self.messages, {"role": "user", "content": text}]
-            answer = self.ask(messages, self.settings["ai"])
+            answer = self.ask(with_memory(messages, self.settings), self.settings["ai"])
             self.messages = [*messages, {"role": "assistant", "content": answer}]
         return {"answer": answer}
 
@@ -92,6 +93,20 @@ class Assistant:
             self.pending = None
         return {}
 
+    def memories(self, _data):
+        require(self.settings, "memory")
+        return {"text": listing(load())}
+
+    def remember(self, data):
+        with self.lock:
+            remember(self.settings, data.get("text", ""))
+        return self.memories(data)
+
+    def forget(self, data):
+        with self.lock:
+            forget(self.settings, data.get("number"))
+        return self.memories(data)
+
     def chat(self, data):
         text = str(data.get("text", "")).strip()
         if not text:
@@ -107,6 +122,9 @@ def create_server(assistant, token, port=0):
         "/api/enviar": assistant.send,
         "/api/cancelar": assistant.cancel,
         "/api/conversa": assistant.chat,
+        "/api/memoria": assistant.memories,
+        "/api/lembrar": assistant.remember,
+        "/api/esquecer": assistant.forget,
     }
 
     class Handler(BaseHTTPRequestHandler):
@@ -156,7 +174,7 @@ def create_server(assistant, token, port=0):
                 result = action(data)
             except ValueError:
                 return self._json(400, {"error": "Pedido inválido"})
-            except (Refused, PermissionDenied, AnalysisError, DiagnosticError, ProviderError) as error:
+            except (Refused, PermissionDenied, MemoryStoreError, AnalysisError, DiagnosticError, ProviderError) as error:
                 assistant.log.error("%s", error)
                 return self._json(400, {"error": str(error)})
             self._json(200, result)
