@@ -48,6 +48,8 @@
     <p>Primeiro aparece o resumo. Só depois você decide se quer a explicação da IA.</p>
     <button id="real">Meu computador</button>
     <button id="sample" class="second">Exemplo inventado</button>
+    <button id="news" class="second">O que mudou?</button>
+    <div id="newsOut" class="out" aria-live="polite"></div>
     <div id="summaryOut" class="out" aria-live="polite"></div>
     <div id="confirm" hidden>
       <p>Enviar o resumo acima para a IA explicar?</p>
@@ -116,6 +118,11 @@
   $("check").onclick = () => run($("check"), $("checkOut"), async () => {
     $("checkOut").textContent = "";
     show($("checkOut"), (await call("/api/diagnostico")).text);
+  });
+
+  $("news").onclick = () => run($("news"), $("newsOut"), async () => {
+    $("newsOut").textContent = "";
+    show($("newsOut"), (await call("/api/novidades")).text);
   });
 
   function preview(button, source) {

@@ -7,6 +7,7 @@ from config import ConfigError, load_env, load_settings
 from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
+from monitor import check_news
 from providers import ProviderError, get_provider
 
 
@@ -50,6 +51,10 @@ O QUE VOCÊ PODE FAZER
     envia à IA se você responder s. O arquivo precisa ser copiado
     antes (o modo de copiar está no README).
 
+/novidades
+    Mostra o que apareceu de novo no log do firewall desde a última vez.
+    Não envia nada à IA.
+
 /ajuda
     Mostra esta lista.
 
@@ -70,6 +75,19 @@ def run_diagnostic(settings, log):
     try:
         print("\n" + report(collect()))
     except DiagnosticError as error:
+        log.error("%s", error)
+        print(f"Erro: {error}")
+
+
+def run_news(settings, log):
+    """Mostra o que há de novo no log. Nada é enviado ao provedor de IA."""
+    for name in ("read_logs", "network_analysis"):
+        if settings.get("permissions", {}).get(name) is not True:
+            print(f"Recusado: a permissão '{name}' está desligada no settings.json")
+            return
+    try:
+        print("\n" + check_news())
+    except (AnalysisError, OSError) as error:
         log.error("%s", error)
         print(f"Erro: {error}")
 
@@ -101,6 +119,9 @@ def main():
         if not text:
             continue
         command, _, argument = text.partition(" ")
+        if command.lower() == "/novidades":
+            run_news(settings, log)
+            continue
         if command.lower() == "/ajuda":
             print(HELP)
             continue

@@ -29,6 +29,12 @@ No chat: `/diagnostico`. Consulta firewall, antivírus, Área de Trabalho Remota
 tipo de rede e serviços de banco de dados. Não altera nada e não envia o resultado.
 Exige `system_diagnostics` no `settings.json`.
 
+## O que mudou no firewall
+
+`/novidades` no chat, ou o botão "O que mudou?" na página. Compara a última cópia do
+log com o que já foi visto (guardado em `logs/referencia.json`, que contém endereços
+IP). Não é vigilância em tempo real.
+
 ## Analisar o log do firewall
 
 No chat: `/analisar examples\pfirewall_exemplo.log` (dados inventados) ou o caminho
@@ -52,6 +58,6 @@ Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
 
 Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, tratamento de erros e análise do log do firewall.
 
-Ainda não existe: análise de pacotes, monitoramento, automações e voz. Do
+Ainda não existe: análise de pacotes, monitoramento em tempo real, automações e voz. Do
 bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis` e
 `system_diagnostics` são aplicados pelo código.

@@ -18,6 +18,7 @@ from config import ROOT, ConfigError, load_env, load_settings
 from context import build_system_prompt
 from diagnostic import DiagnosticError, collect, report
 from logger import setup_logger
+from monitor import check_news
 from providers import ProviderError, get_provider
 
 PAGE = ROOT / "app" / "web.html"
@@ -40,7 +41,7 @@ class Assistant:
         self.settings, self.ask, self.log = settings, ask, log
         prompt = build_system_prompt(settings) + (
             "O usuário está na versão em página, onde não há comandos: no lugar deles, "
-            "indique os botões 'Verificar agora' e 'Meu computador'."
+            "indique os botões 'Verificar agora', 'Meu computador' e 'O que mudou?'."
         )
         self.messages = [{"role": "system", "content": prompt}]
         self.pending = None
@@ -61,6 +62,11 @@ class Assistant:
     def diagnostic(self, _data):
         self._require("system_diagnostics")
         return {"text": report(collect())}
+
+    def news(self, _data):
+        self._require("read_logs", "network_analysis")
+        with self.lock:
+            return {"text": check_news()}
 
     def preview(self, data):
         self._require("read_logs", "network_analysis")
@@ -91,6 +97,7 @@ class Assistant:
 def create_server(assistant, token, port=0):
     routes = {
         "/api/diagnostico": assistant.diagnostic,
+        "/api/novidades": assistant.news,
         "/api/resumo": assistant.preview,
         "/api/enviar": assistant.send,
         "/api/conversa": assistant.chat,
