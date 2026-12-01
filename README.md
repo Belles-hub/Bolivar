@@ -11,7 +11,7 @@ Use apenas em ambientes próprios ou autorizados.
 | Etapa | Conteúdo | Situação |
 |---|---|---|
 | 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
-| 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta, falta testar com o Groq real |
+| 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta |
 | 3 | Permissões, confirmação humana, auditoria | pronta |
 | 4 | Laboratório Docker, dados rotulados, avaliação | pronta |
 | 5 | Relatório Markdown, threat model, diagrama | a fazer |
@@ -113,7 +113,8 @@ O log é tratado como entrada não confiável, porque o atacante escolhe o nome 
   uma interpretação errada ou enganosa, ou sugerir um falso positivo que não existe, e isso
   será mostrado. Ela não muda alertas nem a prioridade da regra. Veja o
   [modelo de ameaças](docs/threat_model.md).
-- O provedor Groq foi testado só com respostas simuladas.
+- Cada alerta é enviado sozinho: a IA não sabe dos outros alertas do mesmo IP e pode dizer
+  que não há sucesso posterior quando há. O Groq real foi testado uma vez, com o exemplo.
 - Quem consegue escrever no próprio arquivo de log consegue forjar eventos.
 - Um ataque lento (poucas tentativas por janela) ou espalhado por vários IPs não é detectado.
 - Quem erra muito a própria senha, um script com senha antiga e várias pessoas atrás do mesmo

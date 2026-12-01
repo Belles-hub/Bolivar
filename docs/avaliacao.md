@@ -126,6 +126,22 @@ cinco e o resultado era esperado. Por isso não entra nas métricas do conjunto 
 Não foi testado o formato de versões mais novas do OpenSSH (processo `sshd-session`) com um
 servidor real, só com exemplo escrito à mão.
 
+## Teste com o Groq real
+
+Uma execução, feita pelo autor do projeto com o exemplo sintético (3 alertas), modelo
+`openai/gpt-oss-120b`, anonimizador ligado. É uma observação, não uma medida de qualidade.
+
+- As 3 respostas passaram na validação e citaram só linhas enviadas.
+- Horários e contagens de falhas citados batem com o log.
+- **Falta de contexto entre alertas:** na força bruta de `203.0.113.45`, a IA disse não haver
+  informação sobre sucesso posterior, mas o alerta seguinte, do mesmo IP, é um login que deu
+  certo. Cada alerta é enviado sozinho.
+- No alerta 1, a observação fala em 8 falhas "em 6 linhas": só 6 das 8 linhas são enviadas, e o
+  texto fica confuso.
+- A confiança foi 95% nos três. Ela não foi calibrada e não deve ser lida como probabilidade.
+- Nenhuma tentativa de injeção foi enviada: a linha maliciosa do exemplo não gera alerta. O
+  comportamento de um modelo real diante dela continua sem teste.
+
 ## Como reproduzir
 
 ```powershell
