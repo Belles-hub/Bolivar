@@ -1,0 +1,49 @@
+# LABORATÓRIO ISOLADO. Rede sem saída para fora e nenhuma porta publicada no computador.
+# As senhas daqui são descartáveis, só deste laboratório: nunca as use em outro lugar.
+name: bolivar-lab
+
+x-cliente: &cliente
+  build: ./client
+  image: bolivar-lab-cliente
+  depends_on: [servidor]
+
+services:
+  servidor:
+    build: ./server
+    image: bolivar-lab-servidor
+    networks:
+      lab: {ipv4_address: 172.30.50.2}
+
+  # Cada cliente tem um IP próprio e um papel. Os rótulos estão em rotulos.yaml.
+  atacante:
+    <<: *cliente
+    command: ["forca_bruta"]
+    networks:
+      lab: {ipv4_address: 172.30.50.10}
+  invasor:
+    <<: *cliente
+    command: ["comprometimento"]
+    networks:
+      lab: {ipv4_address: 172.30.50.11}
+  lento:
+    <<: *cliente
+    command: ["lento"]
+    networks:
+      lab: {ipv4_address: 172.30.50.12}
+  esquecido:
+    <<: *cliente
+    command: ["senha_esquecida"]
+    networks:
+      lab: {ipv4_address: 172.30.50.20}
+  usuario:
+    <<: *cliente
+    command: ["uso_normal"]
+    networks:
+      lab: {ipv4_address: 172.30.50.30}
+
+networks:
+  lab:
+    internal: true   # sem rota para a internet nem para a rede de casa
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24
