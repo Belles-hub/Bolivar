@@ -1,0 +1,119 @@
+# Avaliação das regras de detecção
+
+**Resumo:** no conjunto de teste, as regras encontraram **6 de 15** IPs atacantes (recall de
+40,0%) e **3 de 9** IPs alertados eram usuários legítimos. Os dados são sintéticos e pequenos:
+os números servem para mostrar onde as regras falham, não para prever o desempenho em um
+servidor real. A IA não participa da detecção e não foi avaliada.
+
+## Resultados no conjunto de teste
+
+Limites: força bruta 5 falhas em 300 s; sucesso após falhas 6 falhas em 600 s.
+
+| Medida | VP | FP | FN | VN | Precisão | Recall | Taxa de falsos positivos |
+|---|---|---|---|---|---|---|---|
+| `brute_force_ssh` | 6 | 3 | 9 | 23 | 6/9 = 66,6% | 6/15 = 40,0% | 3/26 = 11,6% |
+| `success_after_failures` | 2 | 1 | 2 | 36 | 2/3 = 66,6% | 2/4 = 50,0% | 1/37 = 2,8% |
+| qualquer alerta | 6 | 3 | 9 | 23 | 6/9 = 66,6% | 6/15 = 40,0% | 3/26 = 11,6% |
+
+VP: alerta certo. FP: alerta errado. FN: ataque não visto. VN: sem alerta, corretamente.
+Cada IP conta uma vez. Precisão e recall são cortados na primeira casa (nunca para cima); a
+taxa de falsos positivos é arredondada para cima.
+
+Em `success_after_failures`, os positivos são só os 4 comprometimentos; um alerta em quem não
+entrou conta como falso positivo.
+
+### O que não foi detectado
+
+| Caso | Por quê |
+|---|---|
+| Lento: 15 tentativas a cada 90 s | no máximo 4 falhas em 300 s |
+| Muito lento: 10 tentativas a cada 10 min | idem |
+| Rajada curta de 4 tentativas | abaixo de 5 falhas |
+| Distribuído: 4 IPs com 3 tentativas cada | as regras contam por IP |
+| Comprometimento lento (a cada 2 min) | nem força bruta nem sucesso após falhas disparam |
+| Comprometimento na quarta tentativa | abaixo dos dois limites |
+
+O caso distribuído vale 4 dos 15 positivos (um por IP), e as regras não têm como vê-lo.
+
+### Falsos positivos
+
+| Usuário legítimo | Regras que dispararam |
+|---|---|
+| Esqueceu a senha: 6 erros em 40 s e entrou | força bruta e sucesso após falhas (parece um comprometimento) |
+| Script com senha antiga: 8 falhas | força bruta |
+| Rede compartilhada: 5 pessoas erram uma vez | força bruta |
+
+Pelo log, esses casos são quase iguais a um ataque. Separá-los exigiria outra informação, como
+histórico do usuário ou lista de origens conhecidas.
+
+Não houve alerta no uso volumoso (300 acessos por chave) nem nos usuários que erram uma ou duas
+vezes.
+
+## Método
+
+1. Cada IP recebeu um rótulo de **intenção**: `forca_bruta`, `comprometimento` ou `legitimo`.
+2. O **conjunto de teste** (41 IPs: 15 atacantes, 26 legítimos) foi escrito primeiro, no commit
+   `7a9e7cc`. Seu hash está em `data/eval/teste/SHA256` e um teste falha se ele mudar.
+3. O **conjunto de calibração** (30 IPs: 10 atacantes, 20 legítimos) tem outros IPs e parâmetros.
+4. O critério foi fixado no código antes de rodar (commit `7edd471`): para cada regra, maior F1
+   (média entre precisão e recall); empate, menos falsos positivos; depois, mais perto do padrão.
+5. Os limites foram gravados (commit `2826e9f`) e só então o teste foi rodado, uma vez.
+
+| Regra | Antes | Depois |
+|---|---|---|
+| `brute_force_ssh` | 5 em 60 s | 5 em 300 s |
+| `success_after_failures` | 5 em 600 s | 6 em 600 s |
+
+As métricas acima são só do teste. A escolha de 6 falhas é **frágil**: foi decidida por um único
+falso positivo, em um conjunto com 3 comprometimentos.
+
+O conjunto de teste já foi visto. Se as regras mudarem por causa destes resultados, será preciso
+um conjunto de teste novo.
+
+## Vieses e limitações
+
+- **Quem rotulou foi quem escreveu as regras** (um assistente de IA, a pedido do autor do
+  projeto), conhecendo os limites ao inventar os casos. Isso vale também para o conjunto de
+  teste: escrever antes de calibrar evita ajuste aos dados, mas não esse viés. Os casos refletem
+  o que o autor imaginou; ataques que ele não imaginou não estão medidos.
+- **Dados sintéticos**, sem o ruído, os formatos e a variedade de um servidor real.
+- **A proporção entre ataques e uso normal foi escolhida à mão.** Precisão e taxa de falsos
+  positivos mudam muito com ela; em um servidor real, a mistura é outra.
+- **Poucos casos:** um IP muda o recall da força bruta em quase 7 pontos e o de sucesso após
+  falhas em 25.
+
+## Dataset público
+
+Foi procurado em dezembro de 2026 um `auth.log` de SSH com rótulos, licença clara e tamanho
+viável. Nenhum dos candidatos lidos atendeu:
+
+- [AIT Log Data Set](https://zenodo.org/records/4264796) (CC BY-NC-SA 4.0): tem rótulos, mas a
+  força bruta descrita é contra servidores web, e os arquivos passam de 3 GB.
+- [Twente SSH](https://fkie-cad.github.io/COMIDDS/content/datasets/twente_2014): força bruta SSH,
+  mas 2,42 GB compactados, licença não informada e rótulos ligados a fluxos de rede.
+- [Loghub OpenSSH](https://github.com/logpai/loghub/tree/master/OpenSSH): `auth.log` real, sem
+  rótulos e sem licença informada na página.
+
+Por isso **não há métricas com dados públicos**.
+
+A amostra `OpenSSH_2k.log` do Loghub foi usada só para testar o leitor, fora do repositório e sem
+IA: 2.000 linhas, 0 não reconhecidas, 529 tentativas de login em 24 IPs. O número bate com uma
+contagem separada (519 linhas diretas mais 10 repetições agrupadas).
+
+## Laboratório Docker
+
+**Ainda não foi executado**: o Docker Desktop estava fechado. O arquivo `docker-compose.yml` foi
+validado, mas as imagens não foram construídas. Falta:
+
+- confirmar que o leitor aceita o formato gerado pelo OpenSSH do contêiner (o teste atual usa uma
+  amostra escrita à mão no formato esperado);
+- rodar os cinco cenários e comparar com `lab/rotulos.yaml`.
+
+O laboratório complementa a avaliação; não substitui o conjunto de teste.
+
+## Como reproduzir
+
+```powershell
+.\.venv\Scripts\python.exe -m bolivar.evaluation testar
+.\.venv\Scripts\python.exe -m bolivar.evaluation calibrar
+```

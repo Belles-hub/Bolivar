@@ -13,7 +13,7 @@ Use apenas em ambientes próprios ou autorizados.
 | 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
 | 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta, falta testar com o Groq real |
 | 3 | Permissões, confirmação humana, auditoria | pronta |
-| 4 | Laboratório Docker, dados rotulados, avaliação | a fazer |
+| 4 | Laboratório Docker, dados rotulados, avaliação | avaliação pronta; laboratório ainda não executado |
 | 5 | Relatório Markdown, threat model, diagrama | a fazer |
 
 Sem `--ai groq`, nada sai do computador. Nada do que a IA responde é executado.
@@ -83,6 +83,13 @@ Os limites ficam em [config/rules.yaml](config/rules.yaml).
 | `brute_force_ssh` | muitas falhas de login do mesmo IP em pouco tempo | 5 em 300 s |
 | `success_after_failures` | um login dá certo depois de várias falhas do mesmo IP | 6 em 600 s |
 
+## Avaliação
+
+No conjunto de teste sintético, as regras acharam **6 de 15** IPs atacantes, e **3 dos 9** IPs
+alertados eram legítimos. Detalhes, vieses e limites em [docs/avaliacao.md](docs/avaliacao.md).
+
+O laboratório isolado em Docker está em [lab/README.md](lab/README.md).
+
 ## Dados de exemplo
 
 [data/samples/auth_sample.log](data/samples/auth_sample.log) é **sintético**: foi escrito à
@@ -109,8 +116,10 @@ O log é tratado como entrada não confiável, porque o atacante escolhe o nome 
 - O provedor Groq foi testado só com respostas simuladas.
 - Quem consegue escrever no próprio arquivo de log consegue forjar eventos.
 - Um ataque lento (poucas tentativas por janela) ou espalhado por vários IPs não é detectado.
+- Quem erra muito a própria senha, um script com senha antiga e várias pessoas atrás do mesmo
+  IP geram alarme falso.
 - Só são reconhecidos os métodos de login por senha, chave pública e keyboard-interactive.
-- Ainda não foi testado com logs reais, só com o exemplo sintético.
+- O leitor foi testado com uma amostra real sem rótulos; a detecção, só com dados sintéticos.
 
 ## Roadmap
 
