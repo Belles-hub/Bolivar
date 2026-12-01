@@ -1,0 +1,13 @@
+# Limiares das regras. Menor = mais sensível e mais alarme falso.
+
+# Muitas falhas do mesmo IP em pouco tempo.
+brute_force_ssh:
+  enabled: true
+  min_failures: 5
+  window_seconds: 60
+
+# Login que dá certo depois de várias falhas do mesmo IP.
+success_after_failures:
+  enabled: true
+  min_failures: 5
+  window_seconds: 600
