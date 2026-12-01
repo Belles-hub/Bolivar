@@ -1,0 +1,179 @@
+2026-12-01T02:59:45.554940+00:00 768c1fdd8a87 sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-01T02:59:45.555098+00:00 768c1fdd8a87 sshd[1]: Server listening on :: port 22.
+2026-12-01T02:59:46.212210+00:00 768c1fdd8a87 sshd[12]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-01T02:59:46.212253+00:00 768c1fdd8a87 sshd[12]: Connection closed by 172.30.50.30 port 32774
+2026-12-01T02:59:46.628378+00:00 768c1fdd8a87 sshd[13]: Accepted password for bruno from 172.30.50.30 port 32778 ssh2
+2026-12-01T02:59:46.644332+00:00 768c1fdd8a87 sshd[13]: pam_unix(sshd:session): session opened for user bruno(uid=1001) by (uid=0)
+2026-12-01T02:59:46.659907+00:00 768c1fdd8a87 sshd[13]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T02:59:46.660018+00:00 768c1fdd8a87 sshd[13]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T02:59:46.717870+00:00 768c1fdd8a87 sshd[19]: Received disconnect from 172.30.50.30 port 32778:11: disconnected by user
+2026-12-01T02:59:46.718527+00:00 768c1fdd8a87 sshd[19]: Disconnected from user bruno 172.30.50.30 port 32778
+2026-12-01T02:59:46.719702+00:00 768c1fdd8a87 sshd[13]: pam_unix(sshd:session): session closed for user bruno
+2026-12-01T02:59:46.845797+00:00 768c1fdd8a87 sshd[21]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-01T02:59:46.845914+00:00 768c1fdd8a87 sshd[21]: Connection closed by 172.30.50.12 port 47626
+2026-12-01T02:59:47.166106+00:00 768c1fdd8a87 sshd[22]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T02:59:47.418669+00:00 768c1fdd8a87 sshd[24]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-01T02:59:47.418745+00:00 768c1fdd8a87 sshd[24]: Connection closed by 172.30.50.20 port 52126
+2026-12-01T02:59:47.808745+00:00 768c1fdd8a87 sshd[25]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T02:59:47.950510+00:00 768c1fdd8a87 sshd[27]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-01T02:59:47.950679+00:00 768c1fdd8a87 sshd[27]: Connection closed by 172.30.50.11 port 58626
+2026-12-01T02:59:48.268300+00:00 768c1fdd8a87 sshd[28]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T02:59:49.268226+00:00 768c1fdd8a87 sshd[22]: Failed password for bruno from 172.30.50.12 port 47628 ssh2
+2026-12-01T02:59:49.914562+00:00 768c1fdd8a87 sshd[25]: Failed password for ana from 172.30.50.20 port 52142 ssh2
+2026-12-01T02:59:50.031573+00:00 768c1fdd8a87 sshd[30]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-01T02:59:50.031656+00:00 768c1fdd8a87 sshd[30]: Connection closed by 172.30.50.10 port 58748
+2026-12-01T02:59:50.174136+00:00 768c1fdd8a87 sshd[28]: Failed password for deploy from 172.30.50.11 port 58638 ssh2
+2026-12-01T02:59:50.231395+00:00 768c1fdd8a87 sshd[31]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=root
+2026-12-01T02:59:50.504485+00:00 768c1fdd8a87 sshd[28]: Connection closed by authenticating user deploy 172.30.50.11 port 58638 [preauth]
+2026-12-01T02:59:50.536202+00:00 768c1fdd8a87 sshd[25]: Connection closed by authenticating user ana 172.30.50.20 port 52142 [preauth]
+2026-12-01T02:59:50.973274+00:00 768c1fdd8a87 sshd[22]: Connection closed by authenticating user bruno 172.30.50.12 port 47628 [preauth]
+2026-12-01T02:59:52.195253+00:00 768c1fdd8a87 sshd[33]: Accepted password for bruno from 172.30.50.30 port 32782 ssh2
+2026-12-01T02:59:52.199707+00:00 768c1fdd8a87 sshd[33]: pam_unix(sshd:session): session opened for user bruno(uid=1001) by (uid=0)
+2026-12-01T02:59:52.207440+00:00 768c1fdd8a87 sshd[33]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T02:59:52.207495+00:00 768c1fdd8a87 sshd[33]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T02:59:52.257663+00:00 768c1fdd8a87 sshd[39]: Received disconnect from 172.30.50.30 port 32782:11: disconnected by user
+2026-12-01T02:59:52.258134+00:00 768c1fdd8a87 sshd[39]: Disconnected from user bruno 172.30.50.30 port 32782
+2026-12-01T02:59:52.259091+00:00 768c1fdd8a87 sshd[33]: pam_unix(sshd:session): session closed for user bruno
+2026-12-01T02:59:52.744139+00:00 768c1fdd8a87 sshd[31]: Failed password for root from 172.30.50.10 port 58764 ssh2
+2026-12-01T02:59:52.797271+00:00 768c1fdd8a87 sshd[41]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T02:59:53.121010+00:00 768c1fdd8a87 sshd[31]: Connection closed by authenticating user root 172.30.50.10 port 58764 [preauth]
+2026-12-01T02:59:54.318634+00:00 768c1fdd8a87 sshd[43]: Invalid user admin from 172.30.50.10 port 58774
+2026-12-01T02:59:54.324531+00:00 768c1fdd8a87 sshd[43]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T02:59:54.324590+00:00 768c1fdd8a87 sshd[43]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T02:59:54.918977+00:00 768c1fdd8a87 sshd[41]: Failed password for deploy from 172.30.50.11 port 58648 ssh2
+2026-12-01T02:59:55.061022+00:00 768c1fdd8a87 sshd[41]: Connection closed by authenticating user deploy 172.30.50.11 port 58648 [preauth]
+2026-12-01T02:59:56.052853+00:00 768c1fdd8a87 sshd[43]: Failed password for invalid user admin from 172.30.50.10 port 58774 ssh2
+2026-12-01T02:59:56.821132+00:00 768c1fdd8a87 sshd[45]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T02:59:57.242621+00:00 768c1fdd8a87 sshd[43]: Connection closed by invalid user admin 172.30.50.10 port 58774 [preauth]
+2026-12-01T02:59:57.478458+00:00 768c1fdd8a87 sshd[47]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T02:59:57.753995+00:00 768c1fdd8a87 sshd[49]: Accepted password for bruno from 172.30.50.30 port 45370 ssh2
+2026-12-01T02:59:57.758884+00:00 768c1fdd8a87 sshd[49]: pam_unix(sshd:session): session opened for user bruno(uid=1001) by (uid=0)
+2026-12-01T02:59:57.773807+00:00 768c1fdd8a87 sshd[49]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T02:59:57.773975+00:00 768c1fdd8a87 sshd[49]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T02:59:57.830134+00:00 768c1fdd8a87 sshd[55]: Received disconnect from 172.30.50.30 port 45370:11: disconnected by user
+2026-12-01T02:59:57.830347+00:00 768c1fdd8a87 sshd[55]: Disconnected from user bruno 172.30.50.30 port 45370
+2026-12-01T02:59:57.831308+00:00 768c1fdd8a87 sshd[49]: pam_unix(sshd:session): session closed for user bruno
+2026-12-01T02:59:58.462189+00:00 768c1fdd8a87 sshd[57]: Invalid user test from 172.30.50.10 port 44876
+2026-12-01T02:59:58.470650+00:00 768c1fdd8a87 sshd[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T02:59:58.470739+00:00 768c1fdd8a87 sshd[57]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T02:59:58.491391+00:00 768c1fdd8a87 sshd[45]: Failed password for ana from 172.30.50.20 port 36930 ssh2
+2026-12-01T02:59:59.620361+00:00 768c1fdd8a87 sshd[47]: Failed password for deploy from 172.30.50.11 port 55806 ssh2
+2026-12-01T02:59:59.623338+00:00 768c1fdd8a87 sshd[47]: Connection closed by authenticating user deploy 172.30.50.11 port 55806 [preauth]
+2026-12-01T02:59:59.627992+00:00 768c1fdd8a87 sshd[45]: Connection closed by authenticating user ana 172.30.50.20 port 36930 [preauth]
+2026-12-01T03:00:00.416785+00:00 768c1fdd8a87 sshd[57]: Failed password for invalid user test from 172.30.50.10 port 44876 ssh2
+2026-12-01T03:00:00.585321+00:00 768c1fdd8a87 sshd[57]: Connection closed by invalid user test 172.30.50.10 port 44876 [preauth]
+2026-12-01T03:00:01.877607+00:00 768c1fdd8a87 sshd[59]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=ana
+2026-12-01T03:00:01.901618+00:00 768c1fdd8a87 sshd[61]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T03:00:03.095417+00:00 768c1fdd8a87 sshd[63]: Accepted password for bruno from 172.30.50.30 port 45386 ssh2
+2026-12-01T03:00:03.097874+00:00 768c1fdd8a87 sshd[63]: pam_unix(sshd:session): session opened for user bruno(uid=1001) by (uid=0)
+2026-12-01T03:00:03.103794+00:00 768c1fdd8a87 sshd[63]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T03:00:03.103846+00:00 768c1fdd8a87 sshd[63]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T03:00:03.152270+00:00 768c1fdd8a87 sshd[69]: Received disconnect from 172.30.50.30 port 45386:11: disconnected by user
+2026-12-01T03:00:03.152585+00:00 768c1fdd8a87 sshd[69]: Disconnected from user bruno 172.30.50.30 port 45386
+2026-12-01T03:00:03.153422+00:00 768c1fdd8a87 sshd[63]: pam_unix(sshd:session): session closed for user bruno
+2026-12-01T03:00:04.235085+00:00 768c1fdd8a87 sshd[59]: Failed password for ana from 172.30.50.10 port 44886 ssh2
+2026-12-01T03:00:04.258936+00:00 768c1fdd8a87 sshd[61]: Failed password for deploy from 172.30.50.11 port 55812 ssh2
+2026-12-01T03:00:04.695139+00:00 768c1fdd8a87 sshd[59]: Connection closed by authenticating user ana 172.30.50.10 port 44886 [preauth]
+2026-12-01T03:00:05.947134+00:00 768c1fdd8a87 sshd[71]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T03:00:05.984643+00:00 768c1fdd8a87 sshd[73]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=root
+2026-12-01T03:00:06.485946+00:00 768c1fdd8a87 sshd[61]: Connection closed by authenticating user deploy 172.30.50.11 port 55812 [preauth]
+2026-12-01T03:00:07.851886+00:00 768c1fdd8a87 sshd[71]: Failed password for ana from 172.30.50.20 port 36936 ssh2
+2026-12-01T03:00:07.890867+00:00 768c1fdd8a87 sshd[73]: Failed password for root from 172.30.50.10 port 44896 ssh2
+2026-12-01T03:00:08.602164+00:00 768c1fdd8a87 sshd[75]: Accepted password for bruno from 172.30.50.30 port 34410 ssh2
+2026-12-01T03:00:08.604148+00:00 768c1fdd8a87 sshd[75]: pam_unix(sshd:session): session opened for user bruno(uid=1001) by (uid=0)
+2026-12-01T03:00:08.610139+00:00 768c1fdd8a87 sshd[75]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T03:00:08.610179+00:00 768c1fdd8a87 sshd[75]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T03:00:08.659951+00:00 768c1fdd8a87 sshd[83]: Received disconnect from 172.30.50.30 port 34410:11: disconnected by user
+2026-12-01T03:00:08.660285+00:00 768c1fdd8a87 sshd[83]: Disconnected from user bruno 172.30.50.30 port 34410
+2026-12-01T03:00:08.660911+00:00 768c1fdd8a87 sshd[75]: pam_unix(sshd:session): session closed for user bruno
+2026-12-01T03:00:08.771880+00:00 768c1fdd8a87 sshd[71]: Connection closed by authenticating user ana 172.30.50.20 port 36936 [preauth]
+2026-12-01T03:00:08.776291+00:00 768c1fdd8a87 sshd[77]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T03:00:08.873038+00:00 768c1fdd8a87 sshd[73]: Connection closed by authenticating user root 172.30.50.10 port 44896 [preauth]
+2026-12-01T03:00:10.091262+00:00 768c1fdd8a87 sshd[85]: Invalid user admin from 172.30.50.10 port 57872
+2026-12-01T03:00:10.095782+00:00 768c1fdd8a87 sshd[85]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T03:00:10.095852+00:00 768c1fdd8a87 sshd[85]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T03:00:10.426587+00:00 768c1fdd8a87 sshd[77]: Failed password for deploy from 172.30.50.11 port 51648 ssh2
+2026-12-01T03:00:11.010941+00:00 768c1fdd8a87 sshd[77]: Connection closed by authenticating user deploy 172.30.50.11 port 51648 [preauth]
+2026-12-01T03:00:12.021828+00:00 768c1fdd8a87 sshd[85]: Failed password for invalid user admin from 172.30.50.10 port 57872 ssh2
+2026-12-01T03:00:13.014362+00:00 768c1fdd8a87 sshd[85]: Connection closed by invalid user admin 172.30.50.10 port 57872 [preauth]
+2026-12-01T03:00:13.300544+00:00 768c1fdd8a87 sshd[87]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T03:00:13.949355+00:00 768c1fdd8a87 sshd[89]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.30  user=ana
+2026-12-01T03:00:14.222189+00:00 768c1fdd8a87 sshd[91]: Invalid user test from 172.30.50.10 port 57878
+2026-12-01T03:00:14.230797+00:00 768c1fdd8a87 sshd[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T03:00:14.230880+00:00 768c1fdd8a87 sshd[91]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T03:00:15.202664+00:00 768c1fdd8a87 sshd[93]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T03:00:15.638128+00:00 768c1fdd8a87 sshd[87]: Failed password for deploy from 172.30.50.11 port 51660 ssh2
+2026-12-01T03:00:16.287138+00:00 768c1fdd8a87 sshd[89]: Failed password for ana from 172.30.50.30 port 34424 ssh2
+2026-12-01T03:00:16.372558+00:00 768c1fdd8a87 sshd[91]: Failed password for invalid user test from 172.30.50.10 port 57878 ssh2
+2026-12-01T03:00:16.765184+00:00 768c1fdd8a87 sshd[89]: Connection closed by authenticating user ana 172.30.50.30 port 34424 [preauth]
+2026-12-01T03:00:17.149023+00:00 768c1fdd8a87 sshd[93]: Failed password for ana from 172.30.50.20 port 52380 ssh2
+2026-12-01T03:00:17.870141+00:00 768c1fdd8a87 sshd[87]: Connection closed by authenticating user deploy 172.30.50.11 port 51660 [preauth]
+2026-12-01T03:00:17.935918+00:00 768c1fdd8a87 sshd[93]: Connection closed by authenticating user ana 172.30.50.20 port 52380 [preauth]
+2026-12-01T03:00:18.456687+00:00 768c1fdd8a87 sshd[91]: Connection closed by invalid user test 172.30.50.10 port 57878 [preauth]
+2026-12-01T03:00:19.728971+00:00 768c1fdd8a87 sshd[95]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=ana
+2026-12-01T03:00:20.160464+00:00 768c1fdd8a87 sshd[97]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T03:00:21.129305+00:00 768c1fdd8a87 sshd[99]: Accepted password for ana from 172.30.50.30 port 36002 ssh2
+2026-12-01T03:00:21.134718+00:00 768c1fdd8a87 sshd[99]: pam_unix(sshd:session): session opened for user ana(uid=1000) by (uid=0)
+2026-12-01T03:00:21.149258+00:00 768c1fdd8a87 sshd[99]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T03:00:21.149422+00:00 768c1fdd8a87 sshd[99]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T03:00:21.203269+00:00 768c1fdd8a87 sshd[105]: Received disconnect from 172.30.50.30 port 36002:11: disconnected by user
+2026-12-01T03:00:21.203803+00:00 768c1fdd8a87 sshd[105]: Disconnected from user ana 172.30.50.30 port 36002
+2026-12-01T03:00:21.205381+00:00 768c1fdd8a87 sshd[99]: pam_unix(sshd:session): session closed for user ana
+2026-12-01T03:00:21.223755+00:00 768c1fdd8a87 sshd[95]: Failed password for ana from 172.30.50.10 port 33132 ssh2
+2026-12-01T03:00:22.126623+00:00 768c1fdd8a87 sshd[97]: Failed password for deploy from 172.30.50.11 port 33514 ssh2
+2026-12-01T03:00:22.422306+00:00 768c1fdd8a87 sshd[97]: Connection closed by authenticating user deploy 172.30.50.11 port 33514 [preauth]
+2026-12-01T03:00:22.548241+00:00 768c1fdd8a87 sshd[95]: Connection closed by authenticating user ana 172.30.50.10 port 33132 [preauth]
+2026-12-01T03:00:23.909517+00:00 768c1fdd8a87 sshd[107]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=root
+2026-12-01T03:00:24.438370+00:00 768c1fdd8a87 sshd[109]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T03:00:24.901696+00:00 768c1fdd8a87 sshd[111]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.11  user=deploy
+2026-12-01T03:00:26.283889+00:00 768c1fdd8a87 sshd[109]: Failed password for ana from 172.30.50.20 port 60934 ssh2
+2026-12-01T03:00:26.285347+00:00 768c1fdd8a87 sshd[107]: Failed password for root from 172.30.50.10 port 33134 ssh2
+2026-12-01T03:00:26.747951+00:00 768c1fdd8a87 sshd[111]: Failed password for deploy from 172.30.50.11 port 33528 ssh2
+2026-12-01T03:00:26.794528+00:00 768c1fdd8a87 sshd[107]: Connection closed by authenticating user root 172.30.50.10 port 33134 [preauth]
+2026-12-01T03:00:27.083010+00:00 768c1fdd8a87 sshd[111]: Connection closed by authenticating user deploy 172.30.50.11 port 33528 [preauth]
+2026-12-01T03:00:27.121285+00:00 768c1fdd8a87 sshd[109]: Connection closed by authenticating user ana 172.30.50.20 port 60934 [preauth]
+2026-12-01T03:00:28.058114+00:00 768c1fdd8a87 sshd[113]: Invalid user admin from 172.30.50.10 port 47816
+2026-12-01T03:00:28.064847+00:00 768c1fdd8a87 sshd[113]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T03:00:28.064918+00:00 768c1fdd8a87 sshd[113]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T03:00:29.485548+00:00 768c1fdd8a87 sshd[115]: Accepted password for deploy from 172.30.50.11 port 38876 ssh2
+2026-12-01T03:00:29.502273+00:00 768c1fdd8a87 sshd[115]: pam_unix(sshd:session): session opened for user deploy(uid=1002) by (uid=0)
+2026-12-01T03:00:29.522082+00:00 768c1fdd8a87 sshd[115]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T03:00:29.522187+00:00 768c1fdd8a87 sshd[115]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T03:00:29.580153+00:00 768c1fdd8a87 sshd[121]: Received disconnect from 172.30.50.11 port 38876:11: disconnected by user
+2026-12-01T03:00:29.580569+00:00 768c1fdd8a87 sshd[121]: Disconnected from user deploy 172.30.50.11 port 38876
+2026-12-01T03:00:29.581669+00:00 768c1fdd8a87 sshd[115]: pam_unix(sshd:session): session closed for user deploy
+2026-12-01T03:00:29.793513+00:00 768c1fdd8a87 sshd[113]: Failed password for invalid user admin from 172.30.50.10 port 47816 ssh2
+2026-12-01T03:00:30.982978+00:00 768c1fdd8a87 sshd[113]: Connection closed by invalid user admin 172.30.50.10 port 47816 [preauth]
+2026-12-01T03:00:32.178219+00:00 768c1fdd8a87 sshd[123]: Invalid user test from 172.30.50.10 port 47828
+2026-12-01T03:00:32.187414+00:00 768c1fdd8a87 sshd[123]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-01T03:00:32.187494+00:00 768c1fdd8a87 sshd[123]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10 
+2026-12-01T03:00:33.419773+00:00 768c1fdd8a87 sshd[125]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.20  user=ana
+2026-12-01T03:00:34.133971+00:00 768c1fdd8a87 sshd[123]: Failed password for invalid user test from 172.30.50.10 port 47828 ssh2
+2026-12-01T03:00:34.302599+00:00 768c1fdd8a87 sshd[123]: Connection closed by invalid user test 172.30.50.10 port 47828 [preauth]
+2026-12-01T03:00:35.667147+00:00 768c1fdd8a87 sshd[127]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.10  user=ana
+2026-12-01T03:00:35.836355+00:00 768c1fdd8a87 sshd[125]: Failed password for ana from 172.30.50.20 port 56486 ssh2
+2026-12-01T03:00:36.209543+00:00 768c1fdd8a87 sshd[125]: Connection closed by authenticating user ana 172.30.50.20 port 56486 [preauth]
+2026-12-01T03:00:38.024082+00:00 768c1fdd8a87 sshd[127]: Failed password for ana from 172.30.50.10 port 47844 ssh2
+2026-12-01T03:00:38.425270+00:00 768c1fdd8a87 sshd[127]: Connection closed by authenticating user ana 172.30.50.10 port 47844 [preauth]
+2026-12-01T03:00:42.555255+00:00 768c1fdd8a87 sshd[129]: Accepted password for ana from 172.30.50.20 port 39940 ssh2
+2026-12-01T03:00:42.557919+00:00 768c1fdd8a87 sshd[129]: pam_unix(sshd:session): session opened for user ana(uid=1000) by (uid=0)
+2026-12-01T03:00:42.567785+00:00 768c1fdd8a87 sshd[129]: pam_env(sshd:session): deprecated reading of user environment enabled
+2026-12-01T03:00:42.567844+00:00 768c1fdd8a87 sshd[129]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+2026-12-01T03:00:42.622860+00:00 768c1fdd8a87 sshd[135]: Received disconnect from 172.30.50.20 port 39940:11: disconnected by user
+2026-12-01T03:00:42.623413+00:00 768c1fdd8a87 sshd[135]: Disconnected from user ana 172.30.50.20 port 39940
+2026-12-01T03:00:42.624463+00:00 768c1fdd8a87 sshd[129]: pam_unix(sshd:session): session closed for user ana
+2026-12-01T03:01:21.389428+00:00 768c1fdd8a87 sshd[137]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T03:01:23.395743+00:00 768c1fdd8a87 sshd[137]: Failed password for bruno from 172.30.50.12 port 54560 ssh2
+2026-12-01T03:01:25.157412+00:00 768c1fdd8a87 sshd[137]: Connection closed by authenticating user bruno 172.30.50.12 port 54560 [preauth]
+2026-12-01T03:02:55.702904+00:00 768c1fdd8a87 sshd[139]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T03:02:57.614452+00:00 768c1fdd8a87 sshd[139]: Failed password for bruno from 172.30.50.12 port 41588 ssh2
+2026-12-01T03:02:59.422157+00:00 768c1fdd8a87 sshd[139]: Connection closed by authenticating user bruno 172.30.50.12 port 41588 [preauth]
+2026-12-01T03:04:29.977613+00:00 768c1fdd8a87 sshd[141]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T03:04:31.793487+00:00 768c1fdd8a87 sshd[141]: Failed password for bruno from 172.30.50.12 port 59986 ssh2
+2026-12-01T03:04:33.658530+00:00 768c1fdd8a87 sshd[141]: Connection closed by authenticating user bruno 172.30.50.12 port 59986 [preauth]
+2026-12-01T03:06:04.353857+00:00 768c1fdd8a87 sshd[143]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T03:06:06.877508+00:00 768c1fdd8a87 sshd[143]: Failed password for bruno from 172.30.50.12 port 33928 ssh2
+2026-12-01T03:06:08.039952+00:00 768c1fdd8a87 sshd[143]: Connection closed by authenticating user bruno 172.30.50.12 port 33928 [preauth]
+2026-12-01T03:07:38.529625+00:00 768c1fdd8a87 sshd[145]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.30.50.12  user=bruno
+2026-12-01T03:07:40.295019+00:00 768c1fdd8a87 sshd[145]: Failed password for bruno from 172.30.50.12 port 35026 ssh2
+2026-12-01T03:07:42.234945+00:00 768c1fdd8a87 sshd[145]: Connection closed by authenticating user bruno 172.30.50.12 port 35026 [preauth]

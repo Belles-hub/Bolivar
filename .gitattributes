@@ -1,3 +1,4 @@
 data/eval/**/auth.log text eol=lf
 data/eval/**/rotulos.yaml text eol=lf
 lab/** text eol=lf
+tests/data/*.log text eol=lf

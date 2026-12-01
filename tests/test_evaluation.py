@@ -1,8 +1,10 @@
 import hashlib
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from bolivar.detection import detect, load_rules
 from bolivar.evaluation.metrics import Score, load_set, percent, score
 from bolivar.ingestion import parse_auth_log
 
@@ -47,11 +49,29 @@ def test_percentages_never_favour_the_detector() -> None:
     assert percent(0, 0) == "sem casos"
 
 
-def test_expected_debian_format_is_accepted() -> None:
-    result = parse_auth_log(Path(__file__).parent / "data" / "auth_bookworm_esperado.log")
-    assert result.unreadable_lines == 0
-    assert [(e.ip, e.user, e.success) for e in result.events] == [
-        ("172.30.50.10", "admin", False),
-        ("172.30.50.10", "root", False),
-        ("172.30.50.11", "deploy", True),
+def test_log_from_the_lab_container_is_accepted() -> None:
+    """Log real do OpenSSH do laboratório (Debian 12 com rsyslog), sem edição."""
+    result = parse_auth_log(Path(__file__).parent / "data" / "auth_bookworm_lab.log")
+    assert (result.total_lines, result.unreadable_lines) == (179, 0)
+    assert Counter((e.ip, e.success) for e in result.events) == {
+        ("172.30.50.10", False): 12,
+        ("172.30.50.11", False): 8,
+        ("172.30.50.11", True): 1,
+        ("172.30.50.12", False): 6,
+        ("172.30.50.20", False): 6,
+        ("172.30.50.20", True): 1,
+        ("172.30.50.30", False): 1,
+        ("172.30.50.30", True): 6,
+    }
+
+
+def test_lab_alerts_with_the_configured_rules() -> None:
+    events = parse_auth_log(Path(__file__).parent / "data" / "auth_bookworm_lab.log").events
+    found = detect(events, load_rules(ROOT / "config" / "rules.yaml"))
+    assert sorted((a.ip[-2:], a.rule) for a in found) == [
+        ("10", "brute_force_ssh"),
+        ("11", "brute_force_ssh"),
+        ("11", "success_after_failures"),
+        ("20", "brute_force_ssh"),         # falso positivo: senha esquecida
+        ("20", "success_after_failures"),  # falso positivo
     ]

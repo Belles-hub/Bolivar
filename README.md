@@ -13,7 +13,7 @@ Use apenas em ambientes próprios ou autorizados.
 | 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
 | 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta, falta testar com o Groq real |
 | 3 | Permissões, confirmação humana, auditoria | pronta |
-| 4 | Laboratório Docker, dados rotulados, avaliação | avaliação pronta; laboratório ainda não executado |
+| 4 | Laboratório Docker, dados rotulados, avaliação | pronta |
 | 5 | Relatório Markdown, threat model, diagrama | a fazer |
 
 Sem `--ai groq`, nada sai do computador. Nada do que a IA responde é executado.
@@ -119,7 +119,9 @@ O log é tratado como entrada não confiável, porque o atacante escolhe o nome 
 - Quem erra muito a própria senha, um script com senha antiga e várias pessoas atrás do mesmo
   IP geram alarme falso.
 - Só são reconhecidos os métodos de login por senha, chave pública e keyboard-interactive.
-- O leitor foi testado com uma amostra real sem rótulos; a detecção, só com dados sintéticos.
+- O leitor foi testado com logs reais (do laboratório e uma amostra pública); as métricas de
+  detecção vêm só de dados sintéticos.
+- Datas com fuso (formato ISO) são mostradas em UTC, não no horário local.
 
 ## Roadmap
 

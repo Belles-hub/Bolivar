@@ -102,14 +102,29 @@ contagem separada (519 linhas diretas mais 10 repetições agrupadas).
 
 ## Laboratório Docker
 
-**Ainda não foi executado**: o Docker Desktop estava fechado. O arquivo `docker-compose.yml` foi
-validado, mas as imagens não foram construídas. Falta:
+Executado em 1º de dezembro de 2026 (horário UTC), pelo autor do projeto. Servidor: OpenSSH com
+rsyslog em Debian 12. Cinco clientes, na rede isolada.
 
-- confirmar que o leitor aceita o formato gerado pelo OpenSSH do contêiner (o teste atual usa uma
-  amostra escrita à mão no formato esperado);
-- rodar os cinco cenários e comparar com `lab/rotulos.yaml`.
+**Formato:** 179 linhas, 0 não reconhecidas, 41 tentativas de login. A contagem de falhas e
+sucessos por IP é igual à dos cenários do simulador. O log está em
+`tests/data/auth_bookworm_lab.log` e virou teste.
 
-O laboratório complementa a avaliação; não substitui o conjunto de teste.
+| Cliente | Rótulo | Alertas | Resultado |
+|---|---|---|---|
+| 12 palpites rápidos | `forca_bruta` | força bruta | certo |
+| 8 erros e entra | `comprometimento` | força bruta; sucesso após falhas | certo |
+| 6 palpites, 90 s entre eles | `forca_bruta` | nenhum | **não detectado** |
+| Esqueceu a senha: 6 erros e entra | `legitimo` | força bruta; sucesso após falhas | **falso positivo** |
+| Uso normal com um erro | `legitimo` | nenhum | certo |
+
+Por IP: 2 acertos, 1 falso positivo, 1 ataque não visto e 1 usuário normal sem alerta.
+
+O laboratório confirma que o programa funciona de ponta a ponta com um log real do servidor.
+Não é uma medida independente: os cenários foram escritos por quem escreveu as regras, são só
+cinco e o resultado era esperado. Por isso não entra nas métricas do conjunto de teste.
+
+Não foi testado o formato de versões mais novas do OpenSSH (processo `sshd-session`) com um
+servidor real, só com exemplo escrito à mão.
 
 ## Como reproduzir
 
