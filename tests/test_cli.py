@@ -3,7 +3,8 @@ from pathlib import Path
 import pytest
 
 from bolivar.cli import main
-from bolivar.reports.terminal import safe
+from bolivar.analysis import Analysis, Outcome
+from bolivar.reports.terminal import format_outcome, safe
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = str(ROOT / "data" / "samples" / "auth_sample.log")
@@ -74,3 +75,13 @@ def test_missing_file_is_an_error(capsys: pytest.CaptureFixture[str]) -> None:
 def test_control_characters_cannot_change_the_terminal() -> None:
     assert safe("a\x1b[2Jb\rc") == "a\\x1b[2Jb\\rc"
     assert len(safe("a" * 1000)) < 250
+
+
+def test_special_spaces_from_the_ai_are_readable_but_controls_are_not_run() -> None:
+    analysis = Analysis(
+        observacao="em 10\u202fs\x1b[2J", evidencias=[1], interpretacao="a", limitacoes="a",
+        confianca=0.5, prioridade="alto", tecnica_mitre="T1078",
+        recomendacao_defensiva="a", proximo_passo="a")
+    shown = format_outcome(Outcome(analysis=analysis))
+    assert "em 10 s\\x1b[2J" in shown
+    assert safe("a\u202fb") == "a\\u202fb"  # fora do texto da IA nada muda

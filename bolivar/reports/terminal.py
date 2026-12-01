@@ -1,6 +1,7 @@
 """Texto mostrado no terminal."""
 
 import re
+import unicodedata
 
 from bolivar.analysis import TECHNIQUES, Outcome
 from bolivar.analysis.prompt import Prompt
@@ -57,6 +58,9 @@ def format_outcome(outcome: Outcome) -> str:
     def show(text: str) -> str:
         # Os apelidos voltam a ser os valores reais só aqui, no seu computador.
         text = ALIAS.sub(lambda m: outcome.aliases.get(m[0], m[0]), text)
+        # Modelos usam espaços especiais (ex.: U+202F), que viram espaço comum.
+        # Só no texto da IA: evidências e prévia do envio continuam fiéis.
+        text = "".join(" " if unicodedata.category(c) == "Zs" else c for c in text)
         return safe(text, MAX_AI_TEXT)
 
     code = analysis.tecnica_mitre
