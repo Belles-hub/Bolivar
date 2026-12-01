@@ -1,0 +1,39 @@
+# Modelo de ameaças do Bolívar Trask
+
+Ameaças ao **próprio Bolívar**, não ao servidor que gerou o log. Versão parcial: será revisada
+na Etapa 5.
+
+**O que protegemos:** a chave da API, os dados do log (IPs e usuários) e a confiança da pessoa
+nos alertas.
+
+**Em quem não confiamos:** no conteúdo do log (o atacante escreve parte dele) e nas respostas
+da IA.
+
+| Ameaça | Mitigação | O que sobra |
+|---|---|---|
+| Prompt injection no log | Dados separados das instruções; anonimizador troca o nome de usuário; resposta validada | Com `--no-anonymize`, o texto chega à IA, que pode ser influenciada |
+| IA inventa dados | Só pode citar linhas enviadas e técnicas de uma lista fixa | O texto livre não é verificado |
+| IA tenta reduzir a gravidade | A prioridade vem da regra; discordância é só marcada | A pessoa pode acreditar na sugestão |
+| Usuário malicioso imita `from <ip>` | O leitor usa o IP escrito pelo servidor, no fim da linha | |
+| Texto do log altera o terminal | Caracteres de controle são mostrados como texto | |
+| Vazamento da chave | Só variável de ambiente; `.env` fora do Git; sem redirecionamento; erros sem eco | Quem acessa o computador lê o `.env` |
+| Dados saem sem querer | IA desligada por padrão; mostra o envio e pede S/N; anonimizador ligado | `--yes` dispensa a pergunta |
+| Dados sensíveis na auditoria | Só valores de listas fixas, números e apelidos | |
+| Ação indevida | Ações são só propostas; não há código que execute comandos | |
+| Arquivo enorme ou malformado | Limites de tamanho de arquivo, linha, envio, resposta e tentativas | O tempo limite vale por operação de rede, não para o total |
+| Arquivo de regras malicioso | `yaml.safe_load` e conferência de campos | |
+
+## Limite principal: a validação não conhece a verdade
+
+A validação confere **formato** e **coerência** com o que foi enviado. Ela **não** confere se a
+explicação é verdadeira. Uma resposta bem formada pode dizer "não há ameaça", errar a causa ou
+sugerir um falso positivo que não existe, e vai ser mostrada. Um prompt injection que consiga
+esse tipo de resposta passa.
+
+Por isso: a explicação é uma opinião; a prova são as linhas do log; a prioridade é a da regra.
+
+## Fora deste modelo
+
+- Log adulterado por quem já controla o servidor: eventos podem ser forjados ou apagados.
+- Auditoria não tem proteção contra alteração por quem tem acesso ao arquivo.
+- O que o provedor de IA faz com os dados recebidos depende dos termos dele.

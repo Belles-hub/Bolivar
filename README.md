@@ -12,7 +12,7 @@ Use apenas em ambientes próprios ou autorizados.
 |---|---|---|
 | 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
 | 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta, falta testar com o Groq real |
-| 3 | Permissões, confirmação humana, auditoria | a fazer |
+| 3 | Permissões, confirmação humana, auditoria | pronta |
 | 4 | Laboratório Docker, dados rotulados, avaliação | a fazer |
 | 5 | Relatório Markdown, threat model, diagrama | a fazer |
 
@@ -41,18 +41,37 @@ Copie `.env.example` para `.env` e preencha `GROQ_API_KEY`.
 .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --show-prompt
 # Testar sem internet, com resposta simulada
 .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --ai mock
-# Usar o Groq
+# Usar o Groq (mostra o que será enviado e pede s/N)
 .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --ai groq
 ```
 
 - **Dados enviados:** só campos escolhidos de até 6 linhas por alerta (número da linha, horário,
   resultado, usuário), o IP, totais e as datas. A linha original não é enviada.
-- **Anonimizador ligado por padrão:** IPs e usuários viram `ip_1`, `usuario_1`. A exceção é
-  `root`, que existe em todo Linux. Horários continuam sendo os reais.
+- **Anonimizador ligado por padrão:** IPs e usuários viram `ip_1`, `usuario_1`. As exceções são
+  as contas em `system_accounts` (por padrão, `root`). Horários continuam sendo os reais.
 - **Validação (Pydantic):** a resposta inteira é descartada se vier fora do formato, citar linha
-  que não foi enviada, usar técnica MITRE fora da lista ou rebaixar a prioridade da regra.
+  que não foi enviada ou usar técnica MITRE fora da lista.
+- **Discordância:** se a IA der prioridade menor que a da regra, a explicação aparece com
+  "IA sugere possível falso positivo, revise". A prioridade da regra não muda.
 - **Falhas:** sem chave, sem internet ou com resposta recusada, o alerta aparece sem explicação.
 - **Limites:** em [config/settings.yaml](config/settings.yaml) (tempo, tentativas, tamanho, quantidade).
+
+## Permissões e auditoria
+
+| Nível | Significado | Ações da v1 |
+|---|---|---|
+| 0 | consulta | ler o log |
+| 1 | análise | detectar, análise simulada |
+| 2 | operação controlada | nenhuma ainda |
+| 3 | exige aprovação | enviar dados à IA; bloquear IP e trocar senha (só propostas) |
+
+- Antes de enviar ao Groq, o programa mostra as mensagens e pergunta `Enviar? (s/N)`.
+  Só `s` ou `sim` autoriza. Para uso não interativo, `--yes`.
+- Ações como bloquear um IP aparecem como **propostas**. O programa não executa nenhuma.
+- A auditoria fica em `logs/audit.jsonl` (fora do Git), uma linha JSON por registro, sem IPs,
+  usuários, chaves ou texto livre. Os apelidos (`ip_1`) valem **só dentro de uma execução**
+  (campo `execucao`); a tela mostra qual apelido é cada IP.
+- Se a decisão de envio não puder ser gravada, nada é enviado.
 
 ## Regras
 
@@ -82,9 +101,10 @@ O log é tratado como entrada não confiável, porque o atacante escolhe o nome 
 
 ## Limitações
 
-- A validação confere forma e coerência, **não a verdade**: a IA pode escrever uma interpretação
-  errada ou enganosa dentro do formato. Ela não muda alertas nem a prioridade da regra.
-- A IA nunca pode rebaixar a prioridade, nem quando o alerta for um alarme falso.
+- **A validação confere formato e coerência, não a verdade da explicação.** A IA pode escrever
+  uma interpretação errada ou enganosa, ou sugerir um falso positivo que não existe, e isso
+  será mostrado. Ela não muda alertas nem a prioridade da regra. Veja o
+  [modelo de ameaças](docs/threat_model.md).
 - O provedor Groq foi testado só com respostas simuladas.
 - Quem consegue escrever no próprio arquivo de log consegue forjar eventos.
 - Um ataque lento (poucas tentativas por janela) ou espalhado por vários IPs não é detectado.
