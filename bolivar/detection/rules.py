@@ -8,12 +8,21 @@ from bolivar.detection.config import Rule
 from bolivar.ingestion import AuthEvent
 
 
+# Da menos para a mais urgente. A prioridade base vem da regra, nunca da IA.
+PRIORITIES = ("informativo", "baixo", "moderado", "alto", "crítico")
+BASE_PRIORITY = {"brute_force_ssh": "moderado", "success_after_failures": "alto"}
+
+
 @dataclass(frozen=True)
 class Alert:
     rule: str
     title: str
     ip: str
     events: tuple[AuthEvent, ...]  # as provas, em ordem de horário
+
+    @property
+    def base_priority(self) -> str:
+        return BASE_PRIORITY[self.rule]
 
     @property
     def failures(self) -> int:

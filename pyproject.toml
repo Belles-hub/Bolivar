@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Triagem defensiva de logs com regras determinísticas"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6"]
+dependencies = ["PyYAML>=6", "pydantic>=2.7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
