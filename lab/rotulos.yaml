@@ -1,0 +1,6 @@
+# Rótulo de intenção de cada cliente do laboratório.
+"172.30.50.10": {rotulo: forca_bruta, descricao: "12 palpites, 1 s entre eles"}
+"172.30.50.11": {rotulo: comprometimento, descricao: "8 erros e entra"}
+"172.30.50.12": {rotulo: forca_bruta, descricao: "6 palpites, 90 s entre eles"}
+"172.30.50.20": {rotulo: legitimo, descricao: "esqueceu a senha: 6 erros e entra"}
+"172.30.50.30": {rotulo: legitimo, descricao: "uso normal com um erro"}

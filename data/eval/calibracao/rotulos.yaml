@@ -1,0 +1,31 @@
+# Rótulo de intenção de cada IP, definido por quem escreveu o cenário.
+"203.0.113.110": {rotulo: forca_bruta, descricao: "rapido, 40 tentativas"}
+"203.0.113.111": {rotulo: forca_bruta, descricao: "a cada 5 s"}
+"203.0.113.112": {rotulo: forca_bruta, descricao: "a cada 20 s"}
+"203.0.113.113": {rotulo: forca_bruta, descricao: "lento, a cada 70 s"}
+"203.0.113.114": {rotulo: forca_bruta, descricao: "muito lento, a cada 15 min"}
+"203.0.113.115": {rotulo: forca_bruta, descricao: "irregular"}
+"203.0.113.116": {rotulo: forca_bruta, descricao: "rajada de 5"}
+"203.0.113.130": {rotulo: comprometimento, descricao: "rapido e entrou"}
+"203.0.113.131": {rotulo: comprometimento, descricao: "a cada 45 s e entrou"}
+"203.0.113.132": {rotulo: comprometimento, descricao: "6 palpites e entrou"}
+"192.0.2.140": {rotulo: legitimo, descricao: "5 erros em 1 min e entrou"}
+"192.0.2.141": {rotulo: legitimo, descricao: "script com senha antiga, a cada 30 s"}
+"192.0.2.142": {rotulo: legitimo, descricao: "3 erros e entrou"}
+"192.0.2.143": {rotulo: legitimo, descricao: "4 erros e desistiu"}
+"192.0.2.150": {rotulo: legitimo, descricao: "automacao por chave"}
+"192.0.2.160": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.161": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.162": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.163": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.164": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.165": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.166": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.167": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.168": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.169": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.170": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.171": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.172": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.173": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}
+"192.0.2.174": {rotulo: legitimo, descricao: "erra ate duas vezes e entra"}

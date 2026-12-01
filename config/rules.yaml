@@ -1,0 +1,14 @@
+# Limiares das regras. Menos falhas ou janela maior = mais sensível e mais alarme falso.
+# Valores calibrados na Etapa 4 (veja docs/avaliacao.md). Antes: 5 em 60 s e 5 em 600 s.
+
+# Muitas falhas do mesmo IP em pouco tempo.
+brute_force_ssh:
+  enabled: true
+  min_failures: 5
+  window_seconds: 300
+
+# Login que dá certo depois de várias falhas do mesmo IP.
+success_after_failures:
+  enabled: true
+  min_failures: 6
+  window_seconds: 600

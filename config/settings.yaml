@@ -1,0 +1,12 @@
+# Uso da IA (bolivar analyze ... --ai groq). Chaves NÃO ficam aqui: use o .env.
+ai:
+  model: openai/gpt-oss-120b
+  reasoning_effort: low
+  timeout_seconds: 30      # por tentativa, para cada operação de rede
+  max_attempts: 2          # de 1 a 3
+  max_input_chars: 6000    # alerta maior que isto não é enviado
+  max_evidence_lines: 6    # linhas de cada alerta enviadas
+  max_alerts: 10           # alertas enviados por execução, os mais urgentes primeiro
+  anonymize: true          # troca IPs e usuários por apelidos antes do envio
+  system_accounts:         # contas comuns a qualquer Linux, enviadas com o nome real
+    - root

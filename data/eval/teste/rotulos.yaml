@@ -1,0 +1,42 @@
+# Rótulo de intenção de cada IP, definido por quem escreveu o cenário.
+"203.0.113.10": {rotulo: forca_bruta, descricao: "rapido, 30 tentativas"}
+"203.0.113.11": {rotulo: forca_bruta, descricao: "medio, 12 tentativas a cada 8 s"}
+"203.0.113.12": {rotulo: forca_bruta, descricao: "lento, 15 tentativas a cada 90 s"}
+"203.0.113.13": {rotulo: forca_bruta, descricao: "muito lento, 10 tentativas a cada 10 min"}
+"203.0.113.14": {rotulo: forca_bruta, descricao: "um palpite em 6 contas"}
+"203.0.113.15": {rotulo: forca_bruta, descricao: "rajada curta de 4 tentativas"}
+"203.0.113.16": {rotulo: forca_bruta, descricao: "ritmo irregular, 5 a 40 s"}
+"198.51.100.20": {rotulo: forca_bruta, descricao: "distribuido, 3 tentativas deste IP"}
+"198.51.100.21": {rotulo: forca_bruta, descricao: "distribuido, 3 tentativas deste IP"}
+"198.51.100.22": {rotulo: forca_bruta, descricao: "distribuido, 3 tentativas deste IP"}
+"198.51.100.23": {rotulo: forca_bruta, descricao: "distribuido, 3 tentativas deste IP"}
+"203.0.113.30": {rotulo: comprometimento, descricao: "rapido e entrou"}
+"203.0.113.31": {rotulo: comprometimento, descricao: "lento (a cada 2 min) e entrou"}
+"203.0.113.32": {rotulo: comprometimento, descricao: "acertou na quarta tentativa"}
+"203.0.113.33": {rotulo: comprometimento, descricao: "a cada 10 s e entrou"}
+"192.0.2.40": {rotulo: legitimo, descricao: "esqueceu a senha: 6 erros em 40 s"}
+"192.0.2.41": {rotulo: legitimo, descricao: "script com senha antiga, 8 falhas"}
+"192.0.2.42": {rotulo: legitimo, descricao: "4 erros em 5 min e entrou"}
+"192.0.2.43": {rotulo: legitimo, descricao: "rede compartilhada: 5 pessoas erram uma vez"}
+"192.0.2.44": {rotulo: legitimo, descricao: "3 erros e desistiu"}
+"192.0.2.50": {rotulo: legitimo, descricao: "automacao por chave, 300 acessos"}
+"192.0.2.60": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.61": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.62": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.63": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.64": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.65": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.66": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.67": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.68": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.69": {rotulo: legitimo, descricao: "erra uma ou duas vezes e entra"}
+"192.0.2.80": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.81": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.82": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.83": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.84": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.85": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.86": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.87": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.88": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
+"192.0.2.89": {rotulo: legitimo, descricao: "entra sem errar varias vezes"}
