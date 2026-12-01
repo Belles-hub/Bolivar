@@ -17,6 +17,51 @@ def test_analyze_the_sample(capsys: pytest.CaptureFixture[str]) -> None:
     assert "IP: 203.0.113.45" in output
 
 
+BASE = ["analyze", SAMPLE, "--rules", RULES, "--year", "2026",
+        "--settings", str(ROOT / "config" / "settings.yaml")]
+
+
+def test_mock_explains_and_restores_the_real_values(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([*BASE, "--ai", "mock"]) == 0
+    output = capsys.readouterr().out
+    assert output.count("MITRE ATT&CK: T1") == 3
+    assert "vindas de 203.0.113.45" in output  # o apelido ip_1 foi trocado de volta
+
+
+def test_without_key_the_alerts_still_appear(capsys: pytest.CaptureFixture[str],
+                                             monkeypatch: pytest.MonkeyPatch,
+                                             tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)  # sem o .env de verdade por perto
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert main([*BASE, "--ai", "groq"]) == 0
+    output = capsys.readouterr().out
+    assert "Alertas: 3" in output
+    assert output.count("Sem explicação da IA: falta a variável") == 3
+
+
+def test_show_prompt_sends_nothing_and_hides_values(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([*BASE, "--ai", "groq", "--show-prompt"]) == 0
+    output = capsys.readouterr().out
+    assert "NADA FOI ENVIADO" in output and "usuario_1" in output
+    assert "203.0.113.45" not in output and "deploy" not in output
+
+
+def test_invalid_settings_are_an_error(tmp_path: Path) -> None:
+    path = tmp_path / "settings.yaml"
+    path.write_text("ai: {anonimizar: false}", encoding="utf-8")
+    base = ["analyze", SAMPLE, "--rules", RULES, "--settings", str(path)]
+    assert main([*base, "--ai", "mock"]) == 2
+    assert main(base) == 0  # sem IA, a detecção continua funcionando
+
+
+def test_preview_respects_the_limits(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
+    path = tmp_path / "settings.yaml"
+    path.write_text("ai: {max_alerts: 1}", encoding="utf-8")
+    main(["analyze", SAMPLE, "--rules", RULES, "--settings", str(path), "--show-prompt"])
+    output = capsys.readouterr().out
+    assert "Dados do alerta 3:" in output and "Dados do alerta 1:" not in output
+
+
 def test_missing_file_is_an_error(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["analyze", "nao_existe.log", "--rules", RULES]) == 2
     assert "Erro:" in capsys.readouterr().err

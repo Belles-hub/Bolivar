@@ -4,7 +4,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from bolivar.analysis.prompt import build_prompt
+from bolivar.analysis.prompt import Prompt, build_prompt
 from bolivar.analysis.schema import Analysis, InvalidAnswer, parse_answer
 from bolivar.analysis.settings import AiSettings
 from bolivar.detection import Alert
@@ -23,11 +23,22 @@ class Outcome:
     aliases: dict[str, str] = field(default_factory=dict)
 
 
+def sending_order(alerts: list[Alert], settings: AiSettings) -> list[int]:
+    """Posições dos alertas que serão enviados, os mais urgentes primeiro."""
+    order = sorted(range(len(alerts)),
+                   key=lambda i: -PRIORITIES.index(alerts[i].base_priority))
+    return order[:settings.max_alerts]
+
+
+def fits(prompt: Prompt, settings: AiSettings) -> bool:
+    return len(prompt.system) + len(prompt.user) <= settings.max_input_chars
+
+
 def _analyze(alert: Alert, provider: BaseProvider, settings: AiSettings,
              sleep: Callable[[float], None]) -> tuple[Outcome, bool]:
     """Devolve (resultado, o provedor está fora do ar)."""
     prompt = build_prompt(alert, settings)
-    if len(prompt.system) + len(prompt.user) > settings.max_input_chars:
+    if not fits(prompt, settings):
         return Outcome(error="alerta grande demais para enviar (max_input_chars)"), False
 
     reason, unavailable = "", False
@@ -53,10 +64,8 @@ def analyze_alerts(alerts: list[Alert], provider: BaseProvider, settings: AiSett
                    sleep: Callable[[float], None] = time.sleep) -> list[Outcome]:
     """Um resultado por alerta, na mesma ordem. Os mais urgentes são enviados primeiro."""
     outcomes = [Outcome(error="fora do limite de alertas enviados (max_alerts)")] * len(alerts)
-    order = sorted(range(len(alerts)),
-                   key=lambda i: -PRIORITIES.index(alerts[i].base_priority))
     unavailable = False
-    for index in order[:settings.max_alerts]:
+    for index in sending_order(alerts, settings):
         if unavailable:  # não insiste em um provedor que já falhou
             outcomes[index] = Outcome(error="não enviado: o provedor está indisponível")
             continue
