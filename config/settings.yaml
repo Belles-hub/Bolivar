@@ -1,5 +1,4 @@
 # Uso da IA (bolivar analyze ... --ai groq). Chaves NÃO ficam aqui: use o .env.
-# O arquivo settings.json desta pasta é da versão antiga (app/).
 ai:
   model: openai/gpt-oss-120b
   reasoning_effort: low

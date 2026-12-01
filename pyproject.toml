@@ -16,7 +16,7 @@ dev = ["pytest>=8"]
 [project.scripts]
 bolivar = "bolivar.cli:main"
 
-# Só o pacote novo é instalado; app/ é a versão antiga e fica de fora.
+# Só o pacote do programa é instalado.
 [tool.setuptools.packages.find]
 include = ["bolivar*"]
 
