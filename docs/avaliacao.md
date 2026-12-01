@@ -105,9 +105,13 @@ contagem separada (519 linhas diretas mais 10 repetições agrupadas).
 Executado em 1º de dezembro de 2026 (horário UTC), pelo autor do projeto. Servidor: OpenSSH com
 rsyslog em Debian 12. Cinco clientes, na rede isolada.
 
+**Condição 5 verificada com o laboratório real.**
+
 **Formato:** 179 linhas, 0 não reconhecidas, 41 tentativas de login. A contagem de falhas e
 sucessos por IP é igual à dos cenários do simulador. O log está em
-`tests/data/auth_bookworm_lab.log` e virou teste.
+`tests/data/auth_bookworm_lab.log` e virou teste. A única edição foi trocar o nome do contêiner
+por `lab-servidor`; os IPs e usuários são fictícios, do próprio laboratório. O formato foi o
+esperado (data ISO, processo `sshd`) e o leitor não precisou de ajuste.
 
 | Cliente | Rótulo | Alertas | Resultado |
 |---|---|---|---|
@@ -125,6 +129,30 @@ cinco e o resultado era esperado. Por isso não entra nas métricas do conjunto 
 
 Não foi testado o formato de versões mais novas do OpenSSH (processo `sshd-session`) com um
 servidor real, só com exemplo escrito à mão.
+
+### Isolamento da rede
+
+Verificado em uma execução **separada**, depois do teste acima, com a mesma configuração, a
+partir de um contêiner na rede do laboratório:
+
+| Tentativa | Na rede do laboratório | Mesma imagem, rede comum (controle) |
+|---|---|---|
+| Rota padrão | não existe | existe |
+| TCP para `1.1.1.1:443` e `8.8.8.8:53` | bloqueado | conectou |
+| Resolver `example.com` | sem resposta | resolveu |
+| Resolver `host.docker.internal` | sem resposta | resolveu |
+
+A rede está com `internal: true`, sem nenhuma porta publicada. No log da execução, todas as
+origens são IPs de `172.30.50.10` a `.30`.
+
+**O que isto não prova:**
+
+- O tráfego da execução do laboratório não foi capturado. A conclusão vem da configuração e deste
+  teste, não de uma inspeção de pacotes.
+- O gateway da rede (`172.30.50.1`, a máquina virtual do Docker) **é alcançável**: as portas 22,
+  80, 135, 445 e 2375 recusaram a conexão, e as outras não foram testadas.
+- A construção das imagens usa a internet para baixar pacotes; o isolamento vale para os
+  contêineres em execução.
 
 ## Teste com o Groq real
 

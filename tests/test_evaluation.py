@@ -50,7 +50,10 @@ def test_percentages_never_favour_the_detector() -> None:
 
 
 def test_log_from_the_lab_container_is_accepted() -> None:
-    """Log real do OpenSSH do laboratório (Debian 12 com rsyslog), sem edição."""
+    """Log real do OpenSSH do laboratório (Debian 12 com rsyslog).
+
+    Única edição: o nome do contêiner virou "lab-servidor".
+    """
     result = parse_auth_log(Path(__file__).parent / "data" / "auth_bookworm_lab.log")
     assert (result.total_lines, result.unreadable_lines) == (179, 0)
     assert Counter((e.ip, e.success) for e in result.events) == {
