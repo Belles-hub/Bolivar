@@ -44,6 +44,17 @@ esse tipo de resposta passa.
 
 Por isso: a explicação é uma opinião; a prova são as linhas do log; a prioridade é a da regra.
 
+## Laboratório: ressalvas do isolamento
+
+O laboratório usa uma rede Docker `internal: true`, sem porta publicada. Um teste de dentro dela
+não alcançou a internet nem resolveu nomes externos. Ressalvas:
+
+- **Não houve captura de tráfego na execução original do laboratório.** O isolamento foi testado
+  depois, em outra execução com a mesma configuração.
+- **O gateway da rede do Docker (`172.30.50.1`, na máquina virtual) responde.** As portas 22, 80,
+  135, 445 e 2375 recusaram a conexão; as demais não foram testadas.
+- A construção das imagens baixa pacotes da internet.
+
 ## Fora deste modelo
 
 - Log adulterado por quem já controla o servidor: eventos podem ser forjados ou apagados.
