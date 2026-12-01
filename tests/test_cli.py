@@ -2,11 +2,19 @@ from pathlib import Path
 
 import pytest
 
-from bolivar.cli import main, safe
+from bolivar.cli import main
+from bolivar.reports.terminal import safe
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = str(ROOT / "data" / "samples" / "auth_sample.log")
 RULES = str(ROOT / "config" / "rules.yaml")
+
+
+@pytest.fixture(autouse=True)
+def audit_in_a_temporary_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Os testes não escrevem no logs/ do projeto nem leem o .env de verdade."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
 
 
 def test_analyze_the_sample(capsys: pytest.CaptureFixture[str]) -> None:
@@ -28,11 +36,7 @@ def test_mock_explains_and_restores_the_real_values(capsys: pytest.CaptureFixtur
     assert "vindas de 203.0.113.45" in output  # o apelido ip_1 foi trocado de volta
 
 
-def test_without_key_the_alerts_still_appear(capsys: pytest.CaptureFixture[str],
-                                             monkeypatch: pytest.MonkeyPatch,
-                                             tmp_path: Path) -> None:
-    monkeypatch.chdir(tmp_path)  # sem o .env de verdade por perto
-    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+def test_without_key_the_alerts_still_appear(capsys: pytest.CaptureFixture[str]) -> None:
     assert main([*BASE, "--ai", "groq"]) == 0
     output = capsys.readouterr().out
     assert "Alertas: 3" in output
@@ -59,7 +63,7 @@ def test_preview_respects_the_limits(capsys: pytest.CaptureFixture[str], tmp_pat
     path.write_text("ai: {max_alerts: 1}", encoding="utf-8")
     main(["analyze", SAMPLE, "--rules", RULES, "--settings", str(path), "--show-prompt"])
     output = capsys.readouterr().out
-    assert "Dados do alerta 3:" in output and "Dados do alerta 1:" not in output
+    assert "Mensagem do alerta 3 " in output and "Mensagem do alerta 1 " not in output
 
 
 def test_missing_file_is_an_error(capsys: pytest.CaptureFixture[str]) -> None:
