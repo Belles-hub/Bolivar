@@ -52,7 +52,8 @@ Copie `.env.example` para `.env` e preencha `GROQ_API_KEY`.
 - **Validação (Pydantic):** a resposta inteira é descartada se vier fora do formato, citar linha
   que não foi enviada ou usar técnica MITRE fora da lista.
 - **Discordância:** se a IA der prioridade menor que a da regra, a explicação aparece com
-  "IA sugere possível falso positivo, revise". A prioridade da regra não muda.
+  "IA sugere possível falso positivo, revise (sugestão não verificada da IA)". A prioridade da
+  regra não muda.
 - **Falhas:** sem chave, sem internet ou com resposta recusada, o alerta aparece sem explicação.
 - **Limites:** em [config/settings.yaml](config/settings.yaml) (tempo, tentativas, tamanho, quantidade).
 

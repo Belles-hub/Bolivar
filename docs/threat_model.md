@@ -23,6 +23,18 @@ da IA.
 | Arquivo enorme ou malformado | Limites de tamanho de arquivo, linha, envio, resposta e tentativas | O tempo limite vale por operação de rede, não para o total |
 | Arquivo de regras malicioso | `yaml.safe_load` e conferência de campos | |
 
+## Risco residual aceito: atacante influenciando a sugestão de falso positivo
+
+Parte do texto que a IA lê é escrita pelo atacante (o nome de usuário). Um texto desses pode
+levar a IA a sugerir prioridade menor que a da regra, e a explicação é mostrada com a marca
+"possível falso positivo, revise (sugestão não verificada da IA)". A validação não bloqueia isso.
+
+- **Impacto:** uma pessoa pode tratar um ataque real como alarme falso.
+- **Reduz o risco:** a prioridade e a ordem continuam as da regra; a marca diz que não foi
+  verificada; o anonimizador, ligado por padrão, não envia o nome de usuário.
+- **Aumenta o risco:** `--no-anonymize`, ou incluir em `system_accounts` um nome que o atacante use.
+- **O que fazer:** nunca fechar um alerta só pela sugestão; conferir as linhas citadas.
+
 ## Limite principal: a validação não conhece a verdade
 
 A validação confere **formato** e **coerência** com o que foi enviado. Ela **não** confere se a

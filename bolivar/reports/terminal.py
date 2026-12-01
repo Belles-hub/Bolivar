@@ -12,7 +12,7 @@ MAX_USERS = 5
 MAX_TEXT = 200
 MAX_AI_TEXT = 700
 ALIAS = re.compile(r"\b(?:ip|usuario)_\d+\b")
-FALSE_POSITIVE = "IA sugere possível falso positivo, revise"
+FALSE_POSITIVE = "IA sugere possível falso positivo, revise (sugestão não verificada da IA)"
 
 
 def safe(text: str, limit: int = MAX_TEXT) -> str:
