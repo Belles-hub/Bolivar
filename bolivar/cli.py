@@ -2,6 +2,8 @@
 
 import argparse
 import sys
+from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from bolivar.analysis import AiSettings, Anonymizer, Outcome, analyze_alerts, prepare
@@ -12,6 +14,7 @@ from bolivar.ingestion import IngestionError, ParseResult, parse_auth_log
 from bolivar.permissions import Decision, authorize, propose
 from bolivar.providers import BaseProvider, MockProvider, ProviderError
 from bolivar.providers.groq import URL, GroqProvider
+from bolivar.reports.markdown import build_report
 from bolivar.reports.terminal import (format_alert, format_outcome, format_payload,
                                       format_proposals, safe)
 from bolivar.settings import load_ai_settings, load_env
@@ -93,18 +96,24 @@ def read(log: Path, rules_file: Path, year: int | None,
     return result, detect(result.events, rules)
 
 
-def analyze(log: Path, rules_file: Path, year: int | None, ai: str,
-            settings: AiSettings, audit: AuditLog, assume_yes: bool = False) -> str:
+@dataclass
+class Run:
+    """O que uma execução encontrou, para a tela e para o relatório."""
+
+    summary: str
+    alerts: list[Alert]
+    outcomes: list[Outcome] = field(default_factory=list)
+
+
+def analyze(log: Path, rules_file: Path, year: int | None, ai: str, settings: AiSettings,
+            audit: AuditLog, assume_yes: bool = False) -> tuple[str, Run]:
     result, alerts = read(log, rules_file, year, audit)
-    lines = [
-        f"Arquivo: {log}",
-        f"Linhas: {result.total_lines} | tentativas de login: {len(result.events)} | "
-        f"outras: {result.other_lines} | não reconhecidas: {result.unreadable_lines}",
-        "",
-    ]
+    run = Run(f"Linhas: {result.total_lines} | tentativas de login: {len(result.events)} | "
+              f"outras: {result.other_lines} | não reconhecidas: {result.unreadable_lines}", alerts)
+    lines = [f"Arquivo: {log}", run.summary, ""]
     if not result.events:
         lines.append("Nenhuma tentativa de login reconhecida. Isto é mesmo um auth.log?")
-        return "\n".join(lines)
+        return "\n".join(lines), run
     lines.append(f"Alertas: {len(alerts)}")
 
     # Os apelidos são dados na ordem dos alertas e valem para esta execução.
@@ -115,7 +124,7 @@ def analyze(log: Path, rules_file: Path, year: int | None, ai: str,
 
     outcomes: list[Outcome] = []
     if ai != "none" and alerts:
-        outcomes = explain(alerts, ai, settings, anonymizer, audit, assume_yes)
+        outcomes = run.outcomes = explain(alerts, ai, settings, anonymizer, audit, assume_yes)
 
     for number, alert in enumerate(alerts, 1):
         lines += ["", format_alert(number, alert, markers[number - 1],
@@ -128,7 +137,27 @@ def analyze(log: Path, rules_file: Path, year: int | None, ai: str,
                          target=anonymizer.marker(proposal.target_kind, proposal.target))
         lines.append(format_proposals(proposals))
     lines += ["", "Um alerta é um indício para investigar, não a prova de um ataque."]
-    return "\n".join(lines)
+    return "\n".join(lines), run
+
+
+def write_report(path: Path, log: Path, run: Run, audit: AuditLog) -> bool:
+    """Grava o relatório. Nunca sobrescreve: o caminho poderia ser o próprio log."""
+    content = build_report(log.name, run.summary, run.alerts, run.outcomes, datetime.now())
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8") as handle:
+            handle.write(content)
+    except FileExistsError:
+        say(f"Erro: {path} já existe. Escolha outro nome; nada foi sobrescrito.")
+    except OSError as error:
+        say(f"Erro: não consegui gravar o relatório: {error}")
+    else:
+        audit.record("gerar_relatorio", Decision.PERMITIDO, "ok", tool="relatorio",
+                     count=len(run.alerts))
+        say(f"Relatório gravado em {path}")
+        return True
+    audit.record("gerar_relatorio", Decision.PERMITIDO, "erro_de_entrada", tool="relatorio")
+    return False
 
 
 def preview(log: Path, rules_file: Path, year: int | None, settings: AiSettings,
@@ -163,6 +192,8 @@ def build_parser() -> argparse.ArgumentParser:
                          help="mostra o que seria enviado à IA e não envia")
     command.add_argument("--yes", action="store_true",
                          help="confirma o envio à IA sem perguntar (uso não interativo)")
+    command.add_argument("--report", type=Path, metavar="ARQUIVO.md",
+                         help="grava um relatório em Markdown (não sobrescreve)")
     command.add_argument("--audit-log", type=Path, default=Path("logs/audit.jsonl"),
                          help="log de auditoria (padrão: logs/audit.jsonl)")
     return parser
@@ -184,7 +215,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.show_prompt:
             print(preview(args.log, args.rules, args.year, settings, audit))
         else:
-            print(analyze(args.log, args.rules, args.year, args.ai, settings, audit, args.yes))
+            screen, run = analyze(args.log, args.rules, args.year, args.ai, settings, audit,
+                                  args.yes)
+            print(screen)
+            if args.report and not write_report(args.report, args.log, run, audit):
+                return 2
     except (ConfigError, IngestionError) as error:
         print(f"Erro: {error}", file=sys.stderr)
         return 2

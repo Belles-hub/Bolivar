@@ -7,7 +7,7 @@ from enum import IntEnum, StrEnum
 class Level(IntEnum):
     CONSULTA = 0
     ANALISE = 1
-    OPERACAO_CONTROLADA = 2  # nenhuma ação da v1 usa este nível ainda
+    OPERACAO_CONTROLADA = 2
     EXIGE_APROVACAO = 3
 
 
@@ -15,6 +15,7 @@ ACTIONS = {
     "ler_log": Level.CONSULTA,
     "detectar": Level.ANALISE,
     "analise_simulada": Level.ANALISE,       # MockProvider: nada sai do computador
+    "gerar_relatorio": Level.OPERACAO_CONTROLADA,  # grava um arquivo novo, a seu pedido
     "enviar_ia": Level.EXIGE_APROVACAO,      # dados saem do computador
     "bloquear_ip": Level.EXIGE_APROVACAO,    # só proposta: a v1 não executa
     "trocar_senha": Level.EXIGE_APROVACAO,   # só proposta: a v1 não executa

@@ -14,7 +14,7 @@ from bolivar.permissions import ACTIONS, Decision
 
 RESULTS = {"ok", "erro_de_entrada", "resposta_recusada", "provedor_indisponivel",
            "falha_inesperada", "nao_enviado", "nao_executado"}
-TOOLS = {"auth_log", "brute_force_ssh", "success_after_failures", "mock", "groq"}
+TOOLS = {"auth_log", "brute_force_ssh", "success_after_failures", "mock", "groq", "relatorio"}
 MARKER = re.compile(r"^(ip|usuario)_\d+$")
 
 
