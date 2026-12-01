@@ -1,8 +1,8 @@
 # Bolívar Trask
 
 Assistente de triagem **defensiva** de logs. Ele lê logs de um laboratório controlado pelo
-próprio usuário, detecta comportamento suspeito com regras fixas e, nas próximas etapas,
-usará IA só para explicar e priorizar os alertas, com evidências e sob controle humano.
+próprio usuário, detecta comportamento suspeito com regras fixas e, se você pedir,
+usa IA só para explicar os alertas, citando as evidências.
 
 Use apenas em ambientes próprios ou autorizados.
 
@@ -11,12 +11,12 @@ Use apenas em ambientes próprios ou autorizados.
 | Etapa | Conteúdo | Situação |
 |---|---|---|
 | 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
-| 2 | Providers de IA, saída validada, MITRE ATT&CK | a fazer |
+| 2 | Providers de IA, saída validada, MITRE ATT&CK | pronta, falta testar com o Groq real |
 | 3 | Permissões, confirmação humana, auditoria | a fazer |
 | 4 | Laboratório Docker, dados rotulados, avaliação | a fazer |
 | 5 | Relatório Markdown, threat model, diagrama | a fazer |
 
-Nesta etapa **não há IA**: nada é enviado para fora do computador e nada é executado.
+Sem `--ai groq`, nada sai do computador. Nada do que a IA responde é executado.
 
 ## Como rodar (Windows, PowerShell)
 
@@ -31,6 +31,28 @@ python -m venv .venv
 O formato tradicional do `auth.log` não informa o ano; use `--year 2025` para logs antigos.
 
 Testes: `.\.venv\Scripts\python.exe -m pytest`
+
+## Explicação por IA
+
+Copie `.env.example` para `.env` e preencha `GROQ_API_KEY`.
+
+```powershell
+# Ver o que seria enviado, sem enviar nada
+.\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --show-prompt
+# Testar sem internet, com resposta simulada
+.\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --ai mock
+# Usar o Groq
+.\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --ai groq
+```
+
+- **Dados enviados:** só campos escolhidos de até 6 linhas por alerta (número da linha, horário,
+  resultado, usuário), o IP, totais e as datas. A linha original não é enviada.
+- **Anonimizador ligado por padrão:** IPs e usuários viram `ip_1`, `usuario_1`. A exceção é
+  `root`, que existe em todo Linux. Horários continuam sendo os reais.
+- **Validação (Pydantic):** a resposta inteira é descartada se vier fora do formato, citar linha
+  que não foi enviada, usar técnica MITRE fora da lista ou rebaixar a prioridade da regra.
+- **Falhas:** sem chave, sem internet ou com resposta recusada, o alerta aparece sem explicação.
+- **Limites:** em [config/settings.yaml](config/settings.yaml) (tempo, tentativas, tamanho, quantidade).
 
 ## Regras
 
@@ -55,10 +77,15 @@ O log é tratado como entrada não confiável, porque o atacante escolhe o nome 
 - o IP vale o que o servidor escreveu, mesmo que o usuário imite `from <ip>`;
 - caracteres de controle são mostrados como texto, para não alterar o terminal;
 - há limite de tamanho do arquivo e da linha;
-- o arquivo de regras é lido com `yaml.safe_load`, que não executa código.
+- o arquivo de regras é lido com `yaml.safe_load`, que não executa código;
+- no envio à IA, o texto do log vai marcado como dado, separado das instruções.
 
 ## Limitações
 
+- A validação confere forma e coerência, **não a verdade**: a IA pode escrever uma interpretação
+  errada ou enganosa dentro do formato. Ela não muda alertas nem a prioridade da regra.
+- A IA nunca pode rebaixar a prioridade, nem quando o alerta for um alarme falso.
+- O provedor Groq foi testado só com respostas simuladas.
 - Quem consegue escrever no próprio arquivo de log consegue forjar eventos.
 - Um ataque lento (poucas tentativas por janela) ou espalhado por vários IPs não é detectado.
 - Só são reconhecidos os métodos de login por senha, chave pública e keyboard-interactive.
