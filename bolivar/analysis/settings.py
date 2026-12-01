@@ -1,6 +1,10 @@
 """Limites do uso de IA, lidos de config/settings.yaml."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+AccountName = Annotated[str, StringConstraints(pattern=r"^[a-z_][a-z0-9_-]{0,31}$")]
 
 
 class AiSettings(BaseModel):
@@ -15,3 +19,5 @@ class AiSettings(BaseModel):
     max_evidence_lines: int = Field(6, ge=2, le=20)
     max_alerts: int = Field(10, ge=1, le=50)
     anonymize: bool = True
+    # Contas que existem em qualquer Linux e vão com o nome real à IA.
+    system_accounts: list[AccountName] = Field(default_factory=lambda: ["root"], max_length=50)

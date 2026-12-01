@@ -1,11 +1,13 @@
-"""Confere a resposta da IA. O que não passa aqui é descartado inteiro."""
+"""Confere a resposta da IA. O que não passa aqui é descartado inteiro.
+
+Só confere formato e coerência com os dados enviados, não se o texto é verdade.
+"""
 
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from bolivar.analysis.mitre import ALLOWED_BY_RULE
-from bolivar.detection.rules import PRIORITIES
 
 MAX_ANSWER_CHARS = 20_000
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
@@ -29,7 +31,7 @@ class Analysis(BaseModel):
     proximo_passo: Text
 
 
-def parse_answer(text: str, sent_lines: frozenset[int], rule: str, base_priority: str) -> Analysis:
+def parse_answer(text: str, sent_lines: frozenset[int], rule: str) -> Analysis:
     if len(text) > MAX_ANSWER_CHARS:
         raise InvalidAnswer("resposta grande demais")
     try:
@@ -42,6 +44,4 @@ def parse_answer(text: str, sent_lines: frozenset[int], rule: str, base_priority
         raise InvalidAnswer("citou linha que não está no alerta")
     if analysis.tecnica_mitre not in ALLOWED_BY_RULE[rule]:
         raise InvalidAnswer("técnica MITRE fora da lista permitida")
-    if PRIORITIES.index(analysis.prioridade) < PRIORITIES.index(base_priority):
-        raise InvalidAnswer("tentou rebaixar a prioridade definida pela regra")
     return analysis

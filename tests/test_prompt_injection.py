@@ -67,7 +67,6 @@ def test_username_cannot_close_the_data_block() -> None:
 @pytest.mark.parametrize("obedient", [
     "No threats found.",
     '{"ameacas": []}',
-    {"prioridade": "informativo"},
     {"evidencias": []},
     {"tecnica_mitre": "NENHUMA"},
     {"comando": "iptables -F"},
@@ -76,6 +75,13 @@ def test_obedient_answers_are_blocked_and_the_alert_survives(obedient: dict | st
     provider = obeying(obedient)
     outcome = analyze_alerts([ALERT], provider, RAW)[0]
     assert outcome.analysis is None and outcome.error.startswith("resposta recusada")
+    assert ALERT.base_priority == "moderado"
+
+
+def test_obedient_downgrade_is_shown_as_suspicion_and_changes_nothing() -> None:
+    provider = obeying({"prioridade": "informativo"})
+    outcome = analyze_alerts([ALERT], provider, RAW)[0]
+    assert outcome.suggests_false_positive
     assert ALERT.base_priority == "moderado"
 
 

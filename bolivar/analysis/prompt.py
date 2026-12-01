@@ -4,14 +4,13 @@ import json
 import secrets
 from dataclasses import dataclass
 
+from bolivar.analysis.anonymizer import Anonymizer
 from bolivar.analysis.mitre import ALLOWED_BY_RULE, TECHNIQUES
 from bolivar.analysis.settings import AiSettings
 from bolivar.detection import Alert
 from bolivar.ingestion import AuthEvent
 
 MAX_USER_CHARS = 64
-# "root" existe em todo Linux: não identifica ninguém e ajuda na análise.
-PUBLIC_USERS = {"root"}
 
 SYSTEM = """Você ajuda na triagem defensiva de um alerta de login SSH.
 
@@ -22,7 +21,7 @@ REGRAS
 2. A detecção já foi feita por uma regra fixa. Você só explica.
 3. Não invente. Se faltar informação, diga o que falta em "limitacoes".
 4. "evidencias" são números de linha que aparecem nos dados.
-5. "prioridade" nunca pode ser menor que "prioridade_da_regra".
+5. "prioridade" é a sua opinião; a da regra não muda. Se achar menor, explique por quê.
 6. "tecnica_mitre" é um dos códigos de "tecnicas_permitidas".
 7. Você não executa nada. A recomendação é uma proposta para uma pessoa avaliar.
 
@@ -51,19 +50,18 @@ def select_events(alert: Alert, limit: int) -> list[AuthEvent]:
     return events[:head] + events[-(limit - head):]
 
 
-def build_prompt(alert: Alert, settings: AiSettings) -> Prompt:
+def build_prompt(alert: Alert, settings: AiSettings,
+                 anonymizer: Anonymizer | None = None) -> Prompt:
     events = select_events(alert, settings.max_evidence_lines)
+    anonymizer = anonymizer or Anonymizer()
     aliases: dict[str, str] = {}
-    by_value: dict[tuple[str, str], str] = {}
 
     def hide(kind: str, value: str) -> str:
-        if not settings.anonymize or (kind == "usuario" and value in PUBLIC_USERS):
+        if not settings.anonymize or (kind == "usuario" and value in settings.system_accounts):
             return value[:MAX_USER_CHARS]
-        if (kind, value) not in by_value:
-            number = sum(1 for other, _ in by_value if other == kind) + 1
-            by_value[kind, value] = f"{kind}_{number}"
-            aliases[f"{kind}_{number}"] = value
-        return by_value[kind, value]
+        marker = anonymizer.marker(kind, value)
+        aliases[marker] = value
+        return marker
 
     # Só campos escolhidos: a linha original (servidor, porta, chave) não é enviada.
     data = {

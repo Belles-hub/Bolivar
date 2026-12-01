@@ -46,15 +46,28 @@ def test_valid_answer_is_accepted() -> None:
     answer(evidencias=[14, 31]),          # a linha 31 é de outro alerta
     answer(tecnica_mitre="T9999"),
     answer(tecnica_mitre="T1078"),        # existe, mas não cabe nesta regra
-    answer(prioridade="informativo"),
 ])
 def test_invalid_answers_are_refused(bad: str) -> None:
     outcome = run(MockProvider(bad))[0]
     assert outcome.analysis is None and outcome.error.startswith("resposta recusada")
 
 
-def test_ai_may_raise_the_priority() -> None:
-    assert run(MockProvider(answer(prioridade="crítico")))[0].analysis.prioridade == "crítico"
+@pytest.mark.parametrize("suggested, false_positive", [
+    ("informativo", True), ("baixo", True), ("moderado", False), ("crítico", False),
+])
+def test_disagreement_is_kept_and_only_lower_is_flagged(suggested: str,
+                                                       false_positive: bool) -> None:
+    outcome = run(MockProvider(answer(prioridade=suggested)))[0]
+    assert outcome.analysis.prioridade == suggested
+    assert outcome.suggests_false_positive is false_positive
+    assert BRUTE.base_priority == "moderado"
+
+
+def test_system_accounts_come_from_the_settings() -> None:
+    assert '"root"' in build_prompt(BRUTE, AiSettings()).user
+    hidden = build_prompt(BRUTE, AiSettings(system_accounts=[]))
+    assert "root" not in hidden.user and "root" in hidden.aliases.values()
+    assert "deploy" in build_prompt(SUCCESS, AiSettings(system_accounts=["deploy"])).user
 
 
 def test_only_minimum_anonymized_data_is_sent() -> None:
