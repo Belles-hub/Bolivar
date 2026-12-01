@@ -8,7 +8,7 @@ from bolivar.analysis.anonymizer import Anonymizer
 from bolivar.analysis.prompt import Prompt, build_prompt
 from bolivar.analysis.schema import Analysis, InvalidAnswer, parse_answer
 from bolivar.analysis.settings import AiSettings
-from bolivar.detection import Alert
+from bolivar.detection import Alert, related_alerts
 from bolivar.detection.rules import PRIORITIES
 from bolivar.providers import BaseProvider, ProviderError
 
@@ -45,7 +45,7 @@ def prepare(alerts: list[Alert], settings: AiSettings,
     A tela de confirmação e o envio usam este mesmo resultado.
     """
     anonymizer = anonymizer or Anonymizer()
-    prompts = {i: build_prompt(alerts[i], settings, anonymizer)
+    prompts = {i: build_prompt(alerts[i], settings, anonymizer, related_alerts(alerts, i))
                for i in sending_order(alerts, settings)}
     return {i: prompt for i, prompt in prompts.items() if fits(prompt, settings)}
 

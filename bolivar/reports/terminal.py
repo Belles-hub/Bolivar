@@ -5,7 +5,7 @@ import unicodedata
 
 from bolivar.analysis import TECHNIQUES, Outcome
 from bolivar.analysis.prompt import Prompt
-from bolivar.detection import Alert
+from bolivar.detection import Alert, Related
 from bolivar.permissions import Proposal
 
 MAX_EVIDENCE = 6
@@ -26,7 +26,8 @@ def safe(text: str, limit: int = MAX_TEXT) -> str:
     return clean if len(clean) <= limit else clean[:limit] + "..."
 
 
-def format_alert(number: int, alert: Alert, ip_marker: str) -> str:
+def format_alert(number: int, alert: Alert, ip_marker: str,
+                 related: list[Related] | None = None) -> str:
     events = list(dict.fromkeys(alert.events))  # linhas repetidas aparecem uma vez
     first, last = alert.events[0].timestamp, alert.events[-1].timestamp
     users = ", ".join(safe(user) for user in alert.users[:MAX_USERS])
@@ -38,6 +39,7 @@ def format_alert(number: int, alert: Alert, ip_marker: str) -> str:
         f"    IP: {alert.ip} ({ip_marker} na auditoria)",
         f"    Falhas: {alert.failures}, de {first:%d/%m %H:%M:%S} a {last:%d/%m %H:%M:%S}",
         f"    Usuários: {users}",
+        *(f"    Relacionado (pela regra): {item.note('IP')}" for item in related or []),
         "    Evidências (número da linha no arquivo):",
     ]
     shown = events
@@ -73,7 +75,8 @@ def format_outcome(outcome: Outcome) -> str:
         f"      Limitações: {show(analysis.limitacoes)}",
         f"      Linhas citadas: {', '.join(map(str, analysis.evidencias))}",
         f"      MITRE ATT&CK: {code} {TECHNIQUES[code]}",
-        f"      Prioridade sugerida: {analysis.prioridade} | confiança: {analysis.confianca:.0%}",
+        f"      Prioridade sugerida: {analysis.prioridade}",
+        f"      Confiança declarada pela IA (não calibrada): {analysis.confianca:.0%}",
         f"      Recomendação: {show(analysis.recomendacao_defensiva)}",
         f"      Próximo passo: {show(analysis.proximo_passo)}",
     ])

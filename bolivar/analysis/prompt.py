@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from bolivar.analysis.anonymizer import Anonymizer
 from bolivar.analysis.mitre import ALLOWED_BY_RULE, TECHNIQUES
 from bolivar.analysis.settings import AiSettings
-from bolivar.detection import Alert
+from bolivar.detection import Alert, Related
 from bolivar.ingestion import AuthEvent
 
 MAX_USER_CHARS = 64
@@ -24,6 +24,10 @@ REGRAS
 5. "prioridade" é a sua opinião; a da regra não muda. Se achar menor, explique por quê.
 6. "tecnica_mitre" é um dos códigos de "tecnicas_permitidas".
 7. Você não executa nada. A recomendação é uma proposta para uma pessoa avaliar.
+
+8. "linhas_mostradas" diz quantas falhas houve e quantas linhas são só exemplo.
+9. "alertas_relacionados" vem de uma regra fixa e fala de outros alertas do mesmo IP.
+   Leve em conta, mas não cite linhas deles.
 
 Responda SOMENTE com um objeto JSON, em português, com exatamente estes campos:
 {"observacao": texto, "evidencias": [números de linha], "interpretacao": texto,
@@ -50,8 +54,8 @@ def select_events(alert: Alert, limit: int) -> list[AuthEvent]:
     return events[:head] + events[-(limit - head):]
 
 
-def build_prompt(alert: Alert, settings: AiSettings,
-                 anonymizer: Anonymizer | None = None) -> Prompt:
+def build_prompt(alert: Alert, settings: AiSettings, anonymizer: Anonymizer | None = None,
+                 related: list[Related] | None = None) -> Prompt:
     events = select_events(alert, settings.max_evidence_lines)
     anonymizer = anonymizer or Anonymizer()
     aliases: dict[str, str] = {}
@@ -64,11 +68,15 @@ def build_prompt(alert: Alert, settings: AiSettings,
         return marker
 
     # Só campos escolhidos: a linha original (servidor, porta, chave) não é enviada.
+    ip = hide("ip", alert.ip)
     data = {
         "regra": alert.title,
         "prioridade_da_regra": alert.base_priority,
-        "ip": hide("ip", alert.ip),
+        "ip": ip,
         "total_de_falhas": alert.failures,
+        "linhas_mostradas": f"{alert.failures} falhas no total; "
+                            f"{len(events)} linhas de exemplo mostradas",
+        "alertas_relacionados": [item.note(ip) for item in related or []],
         "primeiro_evento": alert.events[0].timestamp.isoformat(),
         "ultimo_evento": alert.events[-1].timestamp.isoformat(),
         "usuarios_distintos": len(alert.users),

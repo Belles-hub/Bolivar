@@ -33,6 +33,26 @@ class Alert:
         return list(dict.fromkeys(event.user for event in self.events))
 
 
+@dataclass(frozen=True)
+class Related:
+    """Outro alerta do mesmo IP. Só número, regra e se houve login aceito."""
+
+    number: int  # posição do alerta na tela, começando em 1
+    title: str
+    successful_login: bool
+
+    def note(self, ip: str) -> str:
+        if self.successful_login:
+            return f"o mesmo {ip} teve login bem-sucedido no alerta {self.number}"
+        return f"o mesmo {ip} também aparece no alerta {self.number} ({self.title})"
+
+
+def related_alerts(alerts: list[Alert], index: int) -> list[Related]:
+    return [Related(number, other.title, any(event.success for event in other.events))
+            for number, other in enumerate(alerts, 1)
+            if number != index + 1 and other.ip == alerts[index].ip]
+
+
 def _by_ip(events: list[AuthEvent]) -> dict[str, list[AuthEvent]]:
     groups: dict[str, list[AuthEvent]] = defaultdict(list)
     for event in events:

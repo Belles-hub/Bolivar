@@ -6,7 +6,7 @@ from pathlib import Path
 
 from bolivar.analysis import AiSettings, Anonymizer, Outcome, analyze_alerts, prepare
 from bolivar.analysis.prompt import Prompt
-from bolivar.detection import Alert, ConfigError, detect, load_rules
+from bolivar.detection import Alert, ConfigError, detect, load_rules, related_alerts
 from bolivar.audit import AuditLog
 from bolivar.ingestion import IngestionError, ParseResult, parse_auth_log
 from bolivar.permissions import Decision, authorize, propose
@@ -118,7 +118,8 @@ def analyze(log: Path, rules_file: Path, year: int | None, ai: str,
         outcomes = explain(alerts, ai, settings, anonymizer, audit, assume_yes)
 
     for number, alert in enumerate(alerts, 1):
-        lines += ["", format_alert(number, alert, markers[number - 1])]
+        lines += ["", format_alert(number, alert, markers[number - 1],
+                                  related_alerts(alerts, number - 1))]
         if outcomes:
             lines.append(format_outcome(outcomes[number - 1]))
         proposals = propose(alert)
