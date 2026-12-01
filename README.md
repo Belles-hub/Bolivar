@@ -80,8 +80,8 @@ Os limites ficam em [config/rules.yaml](config/rules.yaml).
 
 | Regra | Dispara quando | Padrão |
 |---|---|---|
-| `brute_force_ssh` | muitas falhas de login do mesmo IP em pouco tempo | 5 em 60 s |
-| `success_after_failures` | um login dá certo depois de várias falhas do mesmo IP | 5 em 600 s |
+| `brute_force_ssh` | muitas falhas de login do mesmo IP em pouco tempo | 5 em 300 s |
+| `success_after_failures` | um login dá certo depois de várias falhas do mesmo IP | 6 em 600 s |
 
 ## Dados de exemplo
 

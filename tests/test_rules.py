@@ -7,7 +7,9 @@ from bolivar.detection import ConfigError, Rule, detect, load_rules
 from bolivar.ingestion import AuthEvent, parse_auth_log
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES = load_rules(ROOT / "config" / "rules.yaml")
+# Limites fixos para testar a lógica; os do rules.yaml mudam com a calibração.
+RULES = {"brute_force_ssh": Rule(True, 5, 60), "success_after_failures": Rule(True, 5, 600)}
+CONFIGURED = load_rules(ROOT / "config" / "rules.yaml")
 START = datetime(2026, 11, 28, 10, 0, 0)
 
 
@@ -25,7 +27,8 @@ def names(found: list) -> list[str]:
 
 
 def test_sample_gives_exactly_the_expected_alerts() -> None:
-    found = detect(parse_auth_log(ROOT / "data" / "samples" / "auth_sample.log", 2026).events, RULES)
+    events = parse_auth_log(ROOT / "data" / "samples" / "auth_sample.log", 2026).events
+    found = detect(events, CONFIGURED)
     assert [(alert.rule, alert.ip, alert.failures) for alert in found] == [
         ("brute_force_ssh", "198.51.100.23", 8),
         ("brute_force_ssh", "203.0.113.45", 6),
