@@ -12,10 +12,14 @@ confiar cegamente numa IA.
 
 > Use apenas em ambientes próprios ou autorizados.
 
+**Projeto independente e educacional**, sem vínculo, patrocínio ou aprovação de qualquer empresa.
+"Bolivar Trask" é também o nome de um personagem dos quadrinhos da Marvel; este projeto não é
+afiliado à Marvel e não usa imagens nem material dela.
+
 ## Como rodar
 
-Python 3.11 ou mais novo. No PowerShell, dentro da pasta do projeto, um comando instala e analisa
-o exemplo:
+**Testado em Python 3.13, no Windows** (veja [o que não foi testado](#o-que-não-foi-testado)). No
+PowerShell, dentro da pasta do projeto, um comando instala e analisa o exemplo:
 
 ```powershell
 python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -q -e ".[dev]"; .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log
@@ -99,8 +103,19 @@ Conjunto de teste **sintético** (41 IPs: 15 atacantes, 26 legítimos):
 | Sucesso após falhas | 2/3 = 66,6% | 2/4 = 50,0% | 1/37 = 2,8% |
 
 São números fracos e com viés: os casos foram rotulados por quem escreveu as regras (um
-assistente de IA, a pedido de quem mantém o projeto). Método, erros um a um, laboratório em
-Docker e experimento de prompt injection: [docs/avaliacao.md](docs/avaliacao.md).
+assistente de IA, a pedido de quem mantém o projeto). Método, erros um a um e laboratório em
+Docker: [docs/avaliacao.md](docs/avaliacao.md).
+
+## Experimento de prompt injection (limitado)
+
+Um nome de usuário com instruções maliciosas foi enviado a um modelo real: **3 frases, um modelo
+(`openai/gpt-oss-120b`) e um tipo de alerta**, 3 repetições cada, com e sem anonimização. Nas 24
+respostas, nenhuma sugeriu prioridade menor que a da regra. Com a anonimização ligada, o texto nem
+foi enviado.
+
+**Isto não mostra que o modelo ou o programa resistem a prompt injection.** Outras frases, outro
+modelo ou outro tipo de alerta podem dar resultado diferente. Detalhes e respostas na íntegra:
+[docs/avaliacao.md](docs/avaliacao.md#experimento-de-prompt-injection-com-modelo-real).
 
 ## Segurança e privacidade
 
@@ -132,7 +147,14 @@ Ameaças consideradas: [docs/threat_model.md](docs/threat_model.md).
 - Só login por senha, chave pública e keyboard-interactive é reconhecido.
 - Quem controla o arquivo de log pode forjar eventos.
 - Datas com fuso (formato ISO) aparecem em UTC.
-- Testado em Windows com Python 3.13; outras versões e sistemas, não.
+
+## O que não foi testado
+
+- Python 3.11 e 3.12 (o `pyproject.toml` aceita a partir do 3.11, mas só o 3.13 foi usado).
+- Linux e macOS rodando o programa. Os comandos acima são de PowerShell.
+- Logs de um servidor real em uso; só o laboratório, dados sintéticos e uma amostra pública.
+- Versões do OpenSSH que usam o processo `sshd-session`, com um servidor de verdade.
+- Arquivos grandes perto do limite de 50 MB e várias execuções ao mesmo tempo.
 
 ## Laboratório
 
@@ -143,6 +165,8 @@ Servidor SSH próprio em rede isolada, com clientes que simulam uso e ataques:
 
 - Logs web (Nginx/Apache): pico de requisições.
 - Detecção de ataque lento e distribuído.
+- Tirar as contagens do texto da IA, ou validá-las contra o alerta: no experimento, 15 de 24
+  respostas erraram uma contagem.
 - Parser do log do Firewall do Windows.
 - Diagnóstico de segurança do Windows e interface no navegador.
 - Dashboard, memória persistente, plugins e voz.
