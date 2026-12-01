@@ -1,72 +1,81 @@
 # Bolívar Trask
 
-Private AI System: assistente pessoal de IA com foco em segurança defensiva de redes.
-Versão 0.1.0.
+Assistente de triagem **defensiva** de logs. Ele lê logs de um laboratório controlado pelo
+próprio usuário, detecta comportamento suspeito com regras fixas e, nas próximas etapas,
+usará IA só para explicar e priorizar os alertas, com evidências e sob controle humano.
 
-## Como executar (Windows, PowerShell)
+Use apenas em ambientes próprios ou autorizados.
 
-1. Coloque sua chave do Groq em `.env` (`GROQ_API_KEY=...`).
-2. Na pasta do projeto: `.\.venv\Scripts\python.exe app\main.py`
+## Como está
 
-Ou dê dois cliques em `Abrir Bolivar.bat`. No chat, `/ajuda` lista os comandos.
+| Etapa | Conteúdo | Situação |
+|---|---|---|
+| 1 | Leitor de `auth.log`, força bruta e sucesso após falhas, CLI | pronta |
+| 2 | Providers de IA, saída validada, MITRE ATT&CK | a fazer |
+| 3 | Permissões, confirmação humana, auditoria | a fazer |
+| 4 | Laboratório Docker, dados rotulados, avaliação | a fazer |
+| 5 | Relatório Markdown, threat model, diagrama | a fazer |
 
-Para copiar o log do firewall (PowerShell como administrador, na pasta do projeto):
+Nesta etapa **não há IA**: nada é enviado para fora do computador e nada é executado.
+
+## Como rodar (Windows, PowerShell)
+
+Requer Python 3.11 ou mais novo.
 
 ```powershell
-Copy-Item "$env:SystemRoot\System32\LogFiles\Firewall\pfirewall.log" .\logs\ -Force
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --rules config\rules.yaml
 ```
 
-Não há bibliotecas externas para instalar.
+O formato tradicional do `auth.log` não informa o ano; use `--year 2025` para logs antigos.
 
-## Interface no navegador
+Testes: `.\.venv\Scripts\python.exe -m pytest`
 
-Dois cliques em `Abrir Bolivar Janela.bat`. A página abre só neste computador; fechar a
-janela preta encerra o Bolívar. Os arquivos são `app/web.py` e `app/web.html`.
+## Regras
 
-## Verificar o computador
+Os limites ficam em [config/rules.yaml](config/rules.yaml).
 
-No chat: `/diagnostico`. Consulta firewall, antivírus, Área de Trabalho Remota,
-tipo de rede e serviços de banco de dados. Não altera nada e não envia o resultado.
-Exige `system_diagnostics` no `settings.json`.
+| Regra | Dispara quando | Padrão |
+|---|---|---|
+| `brute_force_ssh` | muitas falhas de login do mesmo IP em pouco tempo | 5 em 60 s |
+| `success_after_failures` | um login dá certo depois de várias falhas do mesmo IP | 5 em 600 s |
 
-## O que mudou no firewall
+## Dados de exemplo
 
-`/novidades` no chat, ou o botão "O que mudou?" na página. Compara a última cópia do
-log com o que já foi visto (guardado em `logs/referencia.json`, que contém endereços
-IP). Não é vigilância em tempo real.
+[data/samples/auth_sample.log](data/samples/auth_sample.log) é **sintético**: foi escrito à
+mão, não veio de nenhum servidor e usa só IPs de documentação. Tem logins normais, um erro de
+senha comum, um ataque de força bruta, um login após falhas e uma tentativa de prompt
+injection no nome de usuário. Deve gerar 3 alertas.
 
-## Memória
+## Segurança do próprio programa
 
-`/lembrar texto`, `/memoria` e `/esquecer número` no chat, ou a parte "Memória" na
-página. Nada é guardado sozinho. As anotações ficam em `memory/memoria.json`, em texto
-simples, e são enviadas ao provedor de IA junto com cada pergunta: não guarde senhas.
-Exige `memory` no `settings.json`. A conversa em si não é salva.
+O log é tratado como entrada não confiável, porque o atacante escolhe o nome de usuário:
 
-## Analisar o log do firewall
+- o IP vale o que o servidor escreveu, mesmo que o usuário imite `from <ip>`;
+- caracteres de controle são mostrados como texto, para não alterar o terminal;
+- há limite de tamanho do arquivo e da linha;
+- o arquivo de regras é lido com `yaml.safe_load`, que não executa código.
 
-No chat: `/analisar examples\pfirewall_exemplo.log` (dados inventados) ou o caminho
-do seu `pfirewall.log`. O resumo, com IPs mascarados, é mostrado e só é enviado se
-você confirmar. Exige `read_logs` e `network_analysis` no `settings.json`.
+## Limitações
 
-Testes: `.\.venv\Scripts\python.exe -m unittest discover tests`
+- Quem consegue escrever no próprio arquivo de log consegue forjar eventos.
+- Um ataque lento (poucas tentativas por janela) ou espalhado por vários IPs não é detectado.
+- Só são reconhecidos os métodos de login por senha, chave pública e keyboard-interactive.
+- Ainda não foi testado com logs reais, só com o exemplo sintético.
 
-## Estrutura
+## Roadmap
 
-- `app/analyzer.py`: resumo do log do firewall
-- `app/diagnostic.py`: verificação do computador (só consulta)
+Fora do escopo da v1:
 
-- `app/main.py`: ponto de entrada (chat no terminal)
-- `app/config.py`: lê `config/settings.json` e `.env`
-- `app/context.py`: identidade e diretrizes enviadas ao modelo
-- `app/memory.py`: anotações que o usuário manda guardar
-- `app/logger.py`: logs em `logs/bolivar.log`
-- `app/permissions.py`: permissões e auditoria (linhas `AUDITORIA` no log, sem conteúdo)
-- `app/providers/`: integração com provedores de IA
+- logs web (Nginx/Apache): pico de requisições;
+- diagnóstico de segurança do Windows;
+- parser do log do Firewall do Windows;
+- interface no navegador e dashboard;
+- memória persistente, plugins, voz.
 
-## O que existe e o que não existe
+## Versão anterior (Windows)
 
-Existe: chat via Groq (OpenRouter continua disponível como alternativa), configuração, logs, auditoria, tratamento de erros, memória de anotações e análise do log do firewall.
-
-Ainda não existe: tarefas, alertas com histórico, análise de pacotes, monitoramento em tempo real, automações e voz. Do
-bloco `permissions` do `settings.json`, só `read_logs`, `network_analysis`,
-`system_diagnostics` e `memory` são aplicados pelo código.
+A pasta `app/` guarda o assistente anterior, até a versão nova substituí-lo. Para rodar:
+`.\.venv\Scripts\python.exe app\main.py` ou os arquivos `.bat`. A documentação dele está na
+tag `v0-windows-app` (`git show v0-windows-app:README.md`).
