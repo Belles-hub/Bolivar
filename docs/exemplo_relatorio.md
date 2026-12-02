@@ -1,4 +1,4 @@
-# Relatório de triagem do Bolívar Trask
+# Relatório de triagem do Bolívar
 
 Contém IPs e nomes de usuário reais do log analisado. Revise antes de compartilhar.
 

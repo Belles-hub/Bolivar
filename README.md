@@ -1,4 +1,4 @@
-# Bolívar Trask
+# Bolívar
 
 Triagem **defensiva** de logs SSH: regras fixas detectam, a IA explica quando você pede, e
 nenhuma ação é executada sozinha.
@@ -12,9 +12,8 @@ confiar cegamente numa IA.
 
 > Use apenas em ambientes próprios ou autorizados.
 
-**Projeto independente e educacional**, sem vínculo, patrocínio ou aprovação de qualquer empresa.
-"Bolivar Trask" é também o nome de um personagem dos quadrinhos da Marvel; este projeto não é
-afiliado à Marvel e não usa imagens nem material dela.
+O nome é inspirado no personagem Bolívar Trask, dos quadrinhos da Marvel. Este projeto é independente,
+educacional, sem vínculo, patrocínio ou aprovação da Marvel, e não usa imagens nem material dela.
 
 **Transparência:** este projeto foi desenvolvido com assistência de IA (Claude, da Anthropic). A autora
 revisa e responde pelo código e pelos textos.

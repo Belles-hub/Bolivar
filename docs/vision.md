@@ -1,6 +1,6 @@
 # Visão
 
-A longo prazo, o Bolívar Trask pretende ser um assistente pessoal modular, com memória, plugins
+A longo prazo, o Bolívar pretende ser um assistente pessoal modular, com memória, plugins
 e vários provedores de IA. A versão 1 é só a primeira peça: **triagem defensiva de logs**.
 
 ## Princípios que valem para o que vier depois

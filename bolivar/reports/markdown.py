@@ -95,7 +95,7 @@ def build_report(log_name: str, summary: str, alerts: list[Alert], outcomes: lis
                  generated: datetime) -> str:
     order = by_priority(alerts)
     lines = [
-        "# Relatório de triagem do Bolívar Trask",
+        "# Relatório de triagem do Bolívar",
         "",
         "Contém IPs e nomes de usuário reais do log analisado. Revise antes de compartilhar.",
         "",
