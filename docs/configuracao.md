@@ -15,7 +15,7 @@ Provedor: Groq, modelo `openai/gpt-oss-120b`, pela API de chat completions, usan
 | `anonymize` | `true` | troca IPs e usuários por apelidos |
 | `system_accounts` | `root` | contas enviadas com o nome real |
 
-Para `--ai groq`, crie um arquivo `.env` na pasta do projeto com a linha `GROQ_API_KEY=sua_chave` (chave em https://console.groq.com/keys). O `.env` está no `.gitignore`.
+Para `--ai groq`, copie `.env.example` para `.env` e preencha `GROQ_API_KEY` (no PowerShell: `Copy-Item .env.example .env`; chave em https://console.groq.com/keys). O `.env` está no `.gitignore`.
 
 Regras de detecção: [config/rules.yaml](../config/rules.yaml). Cada regra agrupa eventos por IP e usa uma janela deslizante; um ataque contínuo gera um alerta só (o episódio termina quando o IP fica mais tempo que a janela sem falhar).
 

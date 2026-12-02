@@ -90,7 +90,7 @@ A página de demonstração é uma gravação com log sintético: ela não anali
 ```
 
 - Sem `--ai`, nada sai do seu computador.
-- Com `--ai groq`, o programa mostra o que será enviado (IPs e usuários como apelidos) e pede confirmação antes. Exige a chave `GROQ_API_KEY` no `.env`.
+- Com `--ai groq`, o programa mostra o que será enviado (IPs e usuários como apelidos) e pede confirmação antes. Para isso, copie `.env.example` para `.env` e preencha `GROQ_API_KEY` (no PowerShell: `Copy-Item .env.example .env`).
 - Se o log não tiver o ano, use `--year 2026`.
 - Só o formato `auth.log` do OpenSSH em Linux foi testado. Logs do Windows não são lidos.
 - Para gerar um log real sem usar servidor de ninguém, use o laboratório em Docker: [lab/README.md](lab/README.md).
