@@ -16,6 +16,9 @@ confiar cegamente numa IA.
 "Bolivar Trask" é também o nome de um personagem dos quadrinhos da Marvel; este projeto não é
 afiliado à Marvel e não usa imagens nem material dela.
 
+**Transparência:** este projeto foi desenvolvido com assistência de IA (Claude, da Anthropic). A autora
+revisa e responde pelo código e pelos textos.
+
 ## Como rodar
 
 **Testado em Python 3.13, no Windows** (veja [o que não foi testado](#o-que-não-foi-testado)). No
@@ -36,6 +39,20 @@ Depois:
 .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log --ai groq
 # testes
 .\.venv\Scripts\python.exe -m pytest
+```
+
+> **Rode o pytest dentro do `.venv`.** Com o Python global, os testes falham na coleta
+> (`ModuleNotFoundError: No module named 'yaml'`), porque as dependências só estão no `.venv`.
+
+**Linux/macOS (Bash) — não testado.** Os comandos abaixo são equivalentes aos do Windows, mas
+nunca foram executados nesses sistemas:
+
+```bash
+python3 -m venv .venv && .venv/bin/python -m pip install -q -e ".[dev]" && .venv/bin/bolivar analyze data/samples/auth_sample.log
+.venv/bin/bolivar analyze data/samples/auth_sample.log --report relatorios/exemplo.md
+.venv/bin/bolivar analyze data/samples/auth_sample.log --show-prompt
+.venv/bin/bolivar analyze data/samples/auth_sample.log --ai groq
+.venv/bin/python -m pytest
 ```
 
 Para a IA, copie `.env.example` para `.env` e preencha `GROQ_API_KEY`. `--ai mock` simula a
