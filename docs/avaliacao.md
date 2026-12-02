@@ -55,9 +55,9 @@ vezes.
 2. O **conjunto de teste** (41 IPs: 15 atacantes, 26 legítimos) foi escrito primeiro, no commit
    `8e67c3c`. Seu hash está em `data/eval/teste/SHA256` e um teste falha se ele mudar.
 3. O **conjunto de calibração** (30 IPs: 10 atacantes, 20 legítimos) tem outros IPs e parâmetros.
-4. O critério foi fixado no código antes de rodar (commit `d1bffe3`): para cada regra, maior F1
+4. O critério foi fixado no código antes de rodar (commit `f4ae325`): para cada regra, maior F1
    (média entre precisão e recall); empate, menos falsos positivos; depois, mais perto do padrão.
-5. Os limites foram gravados (commit `230fad9`) e só então o teste foi rodado, uma vez.
+5. Os limites foram gravados (commit `9455a24`) e só então o teste foi rodado, uma vez.
 
 | Regra | Antes | Depois |
 |---|---|---|
