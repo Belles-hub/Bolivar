@@ -75,6 +75,8 @@ Conjunto de teste **sintético**: 41 IPs (15 atacantes, 26 legítimos). Limites 
 | `brute_force_ssh` | 6/9 = 66,6% | 6/15 = 40,0% | 3/26 = 11,6% |
 | `success_after_failures` | 2/3 = 66,6% | 2/4 = 50,0% | 1/37 = 2,8% |
 
+Percentuais arredondados de forma conservadora: precisão e recall para baixo, falsos positivos para cima, para nunca favorecer o detector.
+
 Casos rotulados por quem escreveu as regras (um assistente de IA, a pedido da autora): há viés. Não há métricas com dados públicos. O laboratório em Docker e o experimento de prompt injection (que **não** demonstra resistência) estão em [docs/avaliacao.md](docs/avaliacao.md) e [lab/README.md](lab/README.md).
 
 ## Limitações
@@ -92,11 +94,15 @@ A IA só explica, em texto, alertas que as regras já geraram. Fica desligada po
 
 ## Sobre este projeto
 
-Sou Izabelle, estudante de Cibersegurança. Este é meu primeiro projeto de cibersegurança. Comecei com um assistente para Windows (tag `v0-windows-app`) e o refiz como uma ferramenta menor e mais fácil de verificar: poucas regras, resultado reproduzível e a IA só como apoio.
+Faço tecnólogo em Desenvolvimento de Sistemas e quero atuar em cibersegurança. Escolhi logs de SSH porque é um problema pequeno e concreto: dá para reproduzir num laboratório meu, sem tocar em sistema de ninguém, e dá para medir se as regras funcionam. Este é o meu primeiro projeto na área.
 
-Escolhi medir e mostrar o que não funciona (recall de 40%, erros de contagem da IA) em vez de esconder. O que mais me interessou foi decidir o que a IA pode e não pode fazer: ela explica, as regras decidem, e nada é executado sem aprovação.
+Comecei com a ideia de um assistente que fizesse de tudo, com muitos módulos. Percebi que eu não conseguiria terminar, testar nem explicar tudo isso. Cortei para uma coisa só, a triagem de logs de SSH, e guardei a versão antiga na tag `v0-windows-app`.
 
-Ainda não testei com logs de um servidor real, e as métricas vêm de dados sintéticos. Trato o projeto como estudo, não como ferramenta de produção.
+O mais difícil foi fazer a IA parar de errar as contagens nas explicações. Mesmo depois de acrescentar o campo `duracao_segundos` e regras mais claras no prompt, ainda erra às vezes, então registrei isso como limitação e deixei a validação automática como próximo passo. Também deu trabalho separar o conjunto de calibração do de teste para não inflar os resultados, entender a janela deslizante das regras, e aprender Git (e-mail privado, reescrita de histórico) e Docker para montar o laboratório.
+
+Aprendi que quem detecta deve ser uma regra fixa, e a IA só explica, porque ela erra: em um experimento antes das correções, 15 de 24 respostas tiveram uma contagem errada. Aprendi também a medir de verdade (o recall da força bruta ficou em 40%) e a calibrar e testar em conjuntos separados. Por fim, que um log pode ser forjado e que uma IA que lê logs precisa de proteção contra prompt injection.
+
+Faria uma avaliação com mais casos e dados públicos, e testaria mais cedo. O próximo passo é detectar ataques lentos e distribuídos e validar automaticamente as contagens que a IA escreve.
 
 ## Roadmap
 
