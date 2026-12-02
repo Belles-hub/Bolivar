@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "bolivar-trask"
+name = "bolivar"
 version = "0.1.0"
 description = "Triagem defensiva de logs com regras determinísticas"
 readme = "README.md"
