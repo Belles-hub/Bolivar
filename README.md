@@ -33,6 +33,10 @@ Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. 
       - [nível 3] trocar_senha: deploy
 ```
 
+Página de demonstração, com a saída gravada de uma execução real (log sintético, não é ao vivo): [docs/demo/index.html](docs/demo/index.html).
+
+<!-- CAPTURA DE TELA: coloque aqui a imagem, por exemplo ![Demonstração](docs/demo/captura.png) -->
+
 Duas regras (`brute_force_ssh`: 5 falhas em 300 s; `success_after_failures`: login aceito após 6 falhas em 600 s). A mesma entrada gera sempre os mesmos alertas, com ou sem IA. Limites e detalhes: [docs/configuracao.md](docs/configuracao.md).
 
 ```mermaid
