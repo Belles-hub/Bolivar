@@ -216,6 +216,9 @@ e métricas não mudaram. O programa não verifica se o modelo obedece.
 alerta 3 começa com "Indício", mas ainda diz que a tentativa "culminou em acesso válido", o que
 liga as duas coisas com mais certeza do que o log mostra. É uma execução só.
 
+A explicação da IA pode contar apenas as linhas mostradas, e não todas as falhas do alerta; está no
+roadmap ("validar ou tirar as contagens do texto da IA").
+
 **O experimento de 24 respostas não foi repetido depois desta mudança** (nem depois da anterior).
 
 ## Experimento de prompt injection com modelo real

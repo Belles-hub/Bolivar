@@ -44,6 +44,8 @@ Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. 
       - [nível 3] trocar_senha: deploy (a senha pode ter sido descoberta)
 ```
 
+Repare que a IA cita 5 linhas de falha, mas o alerta tem 6 (campo 'Falhas', calculado pela regra): a linha 28 não foi enviada à IA, porque só vão até 6 linhas por alerta (a tela a omite pelo mesmo critério). Ela descreve o que recebeu. Confira sempre pelas evidências e pelos números da regra.
+
 Página de demonstração, com a saída gravada de uma execução real (log sintético, não é ao vivo): [docs/demo/index.html](docs/demo/index.html).
 
 ![Saída do Bolívar com 3 alertas sobre o log sintético de exemplo, sem IA](docs/demo/captura.png)
