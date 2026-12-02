@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #0d1117; color: #e6edf3;
          font: 17px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   h1 { font-size: 1.1rem; margin: 8px 0 12px; color: #7ee787; }
   .aviso { border: 2px solid #d29922; background: #272115; color: #f2cc60;
            padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
@@ -22,11 +22,14 @@
   .term { background: #010409; border: 1px solid #30363d; border-radius: 6px; padding: 14px;
           overflow-x: auto; }
   .term pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  .term pre.nowrap { white-space: pre; word-break: normal; }
+  .term pre.nowrap .ia { white-space: pre-wrap; overflow-wrap: anywhere; }
   .cmd { color: #8b949e; margin-bottom: 10px; }
   .cmd b { color: #7ee787; font-weight: normal; }
   .ia { display: block; background: #0f2a1d; border-left: 4px solid #3fb950; padding: 6px 10px; margin: 6px 0; }
   .nota { color: #8b949e; margin-top: 14px; font-size: 0.9rem; }
   [hidden] { display: none !important; }
+  @media (min-width: 601px) { body { font-size: 15px; } }
   @media (max-width: 600px) { body { font-size: 16px; } main { padding: 10px; } }
 </style>
 </head>
@@ -335,6 +338,7 @@ Um alerta é um indício para investigar, não a prova de um ataque.
   var tabsEl = document.getElementById("tabs"), view = document.getElementById("view"), btns = [];
   function render(t) {
     view.textContent = "";
+    view.className = t.label === "Saída completa" ? "" : "nowrap";
     var inIa = false, box = null;
     t.body.forEach(function (l, i) {
       if (t.alert && /^\s+Explicação da IA/.test(l)) { inIa = true; box = document.createElement("span"); box.className = "ia"; view.appendChild(box); }
