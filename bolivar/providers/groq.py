@@ -30,7 +30,7 @@ class GroqProvider(BaseProvider):
         # A chave vem só da variável de ambiente; nunca de parâmetro ou arquivo de código.
         self._key = os.environ.get(KEY_VARIABLE, "").strip()
         if not self._key:
-            raise ProviderError(f"falta a variável de ambiente {KEY_VARIABLE} (veja .env.example)")
+            raise ProviderError(f"falta a variável de ambiente {KEY_VARIABLE} (crie um arquivo .env com {KEY_VARIABLE}=sua_chave)")
         self.model = model
         self.timeout_seconds = timeout_seconds
         self.reasoning_effort = reasoning_effort
