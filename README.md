@@ -103,10 +103,4 @@ Ainda não testei com logs de um servidor real, e as métricas vêm de dados sin
 
 Visão de longo prazo: [docs/vision.md](docs/vision.md).
 
-## Transparência
-
-Este projeto foi desenvolvido com assistência de IA (Claude, da Anthropic). Eu reviso e respondo pelo código e pelos textos.
-
-O nome é inspirado no personagem Bolívar Trask, dos quadrinhos da Marvel. Este projeto é independente, educacional, sem vínculo, patrocínio ou aprovação da Marvel, e não usa imagens nem material dela.
-
 Licença: [MIT](LICENSE).
