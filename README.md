@@ -73,7 +73,7 @@ Módulos e decisões: [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Instalação
 
-Testado em Python 3.13, no Windows (comando acima, no PowerShell, na pasta do projeto). Linux e macOS, **não testado**:
+Testado em Python 3.13 no Windows (comando acima, no PowerShell, na pasta do projeto) e em um contêiner Docker Linux (imagem `python:3.13`: testes e análise do log de exemplo, sem IA). O comando abaixo, com ambiente virtual, e o macOS **não foram testados**:
 
 ```bash
 python3 -m venv .venv && .venv/bin/python -m pip install -q -e ".[dev]" && .venv/bin/bolivar analyze data/samples/auth_sample.log
@@ -115,7 +115,7 @@ Casos rotulados por quem escreveu as regras (um assistente de IA, a pedido da au
 - A validação da IA confere formato, não a verdade: 15 de 24 respostas erraram uma contagem (medido antes de o programa enviar a duração e separar falhas de sucessos). Depois dos ajustes, a execução gravada não mostrou contagem errada, mas é uma única execução e o modelo não é determinístico: a contagem pode errar de novo.
 - Quem controla o arquivo de log pode forjar eventos.
 
-**Não foi testado:** Python 3.11 e 3.12; Linux e macOS; logs de servidor real em uso; OpenSSH com `sshd-session` em servidor de verdade; arquivos perto de 50 MB; execuções simultâneas.
+**Não foi testado:** Python 3.11 e 3.12; Linux fora de contêiner; macOS; logs de servidor real em uso; OpenSSH com `sshd-session` em servidor de verdade; arquivos perto de 50 MB; execuções simultâneas.
 
 ## Uso de IA
 
