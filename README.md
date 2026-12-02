@@ -6,8 +6,6 @@ Nas regras, o recall da força bruta é de 40% (6 de 15 atacantes). A medição 
 
 A IA não detecta, não muda a prioridade e não executa ações. Use apenas em ambientes próprios ou autorizados.
 
-_Demonstração em GIF: ainda não gravada._
-
 ```powershell
 python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -q -e ".[dev]"; .\.venv\Scripts\bolivar.exe analyze data\samples\auth_sample.log
 ```
@@ -104,5 +102,11 @@ Ainda não testei com logs de um servidor real, e as métricas vêm de dados sin
 - Correlação por usuário.
 
 Visão de longo prazo: [docs/vision.md](docs/vision.md).
+
+## Transparência
+
+Este projeto foi desenvolvido com assistência de IA (Claude, da Anthropic). Eu reviso e respondo pelo código e pelos textos.
+
+O nome é inspirado no personagem Bolívar Trask, dos quadrinhos da Marvel. Este projeto é independente, educacional, sem vínculo, patrocínio ou aprovação da Marvel, e não usa imagens nem material dela.
 
 Licença: [MIT](LICENSE).
