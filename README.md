@@ -68,6 +68,20 @@ python3 -m venv .venv && .venv/bin/python -m pip install -q -e ".[dev]" && .venv
 
 Opções da CLI, permissões (níveis 0 a 3) e testes: [docs/cli.md](docs/cli.md). Parâmetros do `settings.yaml` e da chave `GROQ_API_KEY`: [docs/configuracao.md](docs/configuracao.md).
 
+## Teste com o seu próprio log
+
+A página de demonstração é uma gravação com log sintético: ela não analisa logs novos. Para analisar outro arquivo, rode o programa no seu computador, em um log **seu ou de um ambiente que você está autorizado a analisar**:
+
+```powershell
+.\.venv\Scripts\bolivar.exe analyze caminho\do\seu_auth.log
+```
+
+- Sem `--ai`, nada sai do seu computador.
+- Com `--ai groq`, o programa mostra o que será enviado (IPs e usuários como apelidos) e pede confirmação antes. Exige a chave `GROQ_API_KEY` no `.env`.
+- Se o log não tiver o ano, use `--year 2026`.
+- Só o formato `auth.log` do OpenSSH em Linux foi testado. Logs do Windows não são lidos.
+- Para gerar um log real sem usar servidor de ninguém, use o laboratório em Docker: [lab/README.md](lab/README.md).
+
 ## Resultados
 
 Conjunto de teste **sintético**: 41 IPs (15 atacantes, 26 legítimos). Limites calibrados em outro conjunto (30 IPs); teste executado uma vez.
@@ -112,6 +126,7 @@ Faria uma avaliação com mais casos e dados públicos, e testaria mais cedo. O 
 - Detecção de ataque lento e distribuído.
 - Tirar as contagens do texto da IA, ou validá-las contra o alerta.
 - Correlação por usuário.
+- Demonstração interativa no navegador (Pyodide), sem enviar dados a servidor.
 
 Visão de longo prazo: [docs/vision.md](docs/vision.md).
 

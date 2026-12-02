@@ -14,6 +14,7 @@
   h1 { font-size: 1.1rem; margin: 8px 0 12px; color: #7ee787; }
   .aviso { border: 2px solid #d29922; background: #272115; color: #f2cc60;
            padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
+  .aviso a { color: #ffd866; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .tabs button { font: inherit; color: #e6edf3; background: #161b22; border: 1px solid #30363d;
                  border-radius: 6px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
@@ -37,7 +38,7 @@
 <main>
   <h1>Bolívar · triagem de logs SSH</h1>
   <div class="aviso" role="note">Saída gravada de uma execução real, com log sintético, modelo openai/gpt-oss-120b, em 02/12/2026.
-    Não é uma demonstração ao vivo. A explicação da IA pode errar; confira nas evidências.</div>
+    Não é uma demonstração ao vivo. A explicação da IA pode errar; confira nas evidências.<br>Para analisar o seu próprio log, rode o programa localmente: veja <a href="https://github.com/Belles-hub/Bolivar#teste-com-o-seu-pr%C3%B3prio-log" rel="noopener">"Teste com o seu próprio log"</a> no README.</div>
   <div class="tabs" id="tabs" role="tablist" aria-label="Alertas"></div>
   <div class="term">
     <div class="cmd" id="cmd">$ <b>bolivar analyze data\samples\auth_sample.log --ai groq --yes</b></div>
