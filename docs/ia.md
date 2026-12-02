@@ -15,6 +15,7 @@ Antes de enviar, o programa mostra as mensagens, o destino e o modelo, e pede `s
 ## Prompt injection
 
 O log é tratado como entrada não confiável e pode ter texto escrito por quem ataca (por exemplo, um nome de usuário). Medidas:
+- as instruções pedem linguagem de possibilidade ("indício", "pode indicar") e proíbem afirmar invasão ou acesso de atacante, porque o log não prova quem fez a tentativa; a obediência não é verificada pelo programa;
 - as instruções dizem que o que está entre `<dados_...>` é dado e nunca deve ser obedecido; o sufixo da marca é aleatório a cada execução (`secrets.token_hex`);
 - com a anonimização ligada, os nomes de usuário não vão ao modelo (só apelidos);
 - a prioridade vem da regra, não da resposta;
