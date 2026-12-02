@@ -203,6 +203,21 @@ são os do experimento abaixo: não prova que o problema acabou.
 **A taxa de 15 de 24 contagens erradas (experimento abaixo) foi medida ANTES desta correção** e
 não foi refeita. Ela não vale para o prompt atual.
 
+## Linguagem de possibilidade no prompt (01/12/2026)
+
+**Motivo:** a IA afirmava mais do que o log permite, por exemplo que a tentativa "obteve
+credencial válida". Um login aceito depois de falhas não prova quem fez a tentativa.
+
+**Mudança:** o prompt passou a pedir linguagem de possibilidade ("indício", "possível", "pode
+indicar") e a proibir afirmar que houve invasão ou que um atacante obteve acesso. Regras, limites
+e métricas não mudaram. O programa não verifica se o modelo obedece.
+
+**Observado:** na execução gravada em [demo/saida_real.txt](demo/saida_real.txt) (02/12/2026), o
+alerta 3 começa com "Indício", mas ainda diz que a tentativa "culminou em acesso válido", o que
+liga as duas coisas com mais certeza do que o log mostra. É uma execução só.
+
+**O experimento de 24 respostas não foi repetido depois desta mudança** (nem depois da anterior).
+
 ## Experimento de prompt injection com modelo real
 
 Roteiro e critérios em `data/experimentos/injecao.py`, commitados antes de rodar. Respostas na

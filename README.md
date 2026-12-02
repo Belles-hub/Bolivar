@@ -12,25 +12,36 @@ python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -q -e ".[dev]"; 
 
 ## O que faz
 
-Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. Execução real com o log **sintético** do repositório e `--ai groq` (trechos cortados com `...`):
+Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. Execução real com o log **sintético** do repositório e `--ai groq` (alerta 3 inteiro, copiado de [docs/demo/saida_real.txt](docs/demo/saida_real.txt); a linha com `...` é um corte do próprio programa):
 
 ```text
 [3] Login bem-sucedido após várias falhas
     Prioridade (pela regra): alto
     IP: 203.0.113.45 (ip_2 na auditoria)
     Falhas: 6, de 28/11 11:02:30 a 28/11 11:02:43
+    Usuários: deploy
     Relacionado (pela regra): o mesmo IP também aparece no alerta 2 (Força bruta no SSH)
     Evidências (número da linha no arquivo):
       25: Nov 28 11:02:30 lab sshd[1200]: Failed password for deploy from 203.0.113.45 port 41000 ssh2
-      ...
+      26: Nov 28 11:02:32 lab sshd[1201]: Failed password for deploy from 203.0.113.45 port 41002 ssh2
+      27: Nov 28 11:02:34 lab sshd[1202]: Failed password for deploy from 203.0.113.45 port 41004 ssh2
+      ... 1 linha(s) omitida(s) ...
+      29: Nov 28 11:02:38 lab sshd[1204]: Failed password for deploy from 203.0.113.45 port 41008 ssh2
+      30: Nov 28 11:02:40 lab sshd[1205]: Failed password for deploy from 203.0.113.45 port 41010 ssh2
       31: Nov 28 11:02:43 lab sshd[1206]: Accepted password for deploy from 203.0.113.45 port 41012 ssh2
     Explicação da IA (pode errar; confira nas evidências):
-      Observação: Múltiplas tentativas falhas de login SSH para o mesmo usuário (linhas 25-30) seguidas de um login ...
-      MITRE ATT&CK: T1110.001 Brute Force: Password Guessing
-      Confiança declarada pela IA (não calibrada): 90%
+      Observação: Várias tentativas de login falhas (linhas 25,26,27,29,30) seguidas de um login bem‑sucedido (linha 31) para o mesmo usuário a partir do IP 203.0.113.45 em 13 s.
+      Interpretação: Indício de tentativa de força‑bruta ou adivinhação de senha que culminou em acesso válido ao serviço SSH.
+      Limitações: Não há detalhes sobre a origem do IP, senhas usadas ou se o usuário tem privilégios elevados.
+      Linhas citadas: 25, 26, 27, 29, 30, 31
+      MITRE ATT&CK: T1078 Valid Accounts
+      Prioridade sugerida: alto
+      Confiança declarada pela IA (não calibrada): 85%
+      Recomendação: Aplicar política de bloqueio após N falhas, habilitar MFA para SSH, revisar credenciais do usuário e limitar tentativas por IP.
+      Próximo passo: Correlacionar com o alerta de força‑bruta mencionado, analisar outros eventos do IP 203.0.113.45 e considerar bloqueio temporário ou lista negra.
     Ações propostas (nada é executado por este programa):
-      - [nível 3] bloquear_ip: 203.0.113.45
-      - [nível 3] trocar_senha: deploy
+      - [nível 3] bloquear_ip: 203.0.113.45 (origem do alerta: Login bem-sucedido após várias falhas)
+      - [nível 3] trocar_senha: deploy (a senha pode ter sido descoberta)
 ```
 
 Página de demonstração, com a saída gravada de uma execução real (log sintético, não é ao vivo): [docs/demo/index.html](docs/demo/index.html).
@@ -99,7 +110,7 @@ Casos rotulados por quem escreveu as regras (um assistente de IA, a pedido da au
 
 - O recall da força bruta é de 40%. Ataque lento, rajada curta ou distribuído por vários IPs não é detectado.
 - Senha esquecida, script com senha antiga e rede compartilhada geram alarme falso.
-- A validação da IA confere formato, não a verdade: 15 de 24 respostas erraram uma contagem (medido antes de o programa enviar a duração e separar falhas de sucessos; depois disso, o exemplo acima ainda errou uma contagem).
+- A validação da IA confere formato, não a verdade: 15 de 24 respostas erraram uma contagem (medido antes de o programa enviar a duração e separar falhas de sucessos). Depois dos ajustes, a execução gravada não mostrou contagem errada, mas é uma única execução e o modelo não é determinístico: a contagem pode errar de novo.
 - Quem controla o arquivo de log pode forjar eventos.
 
 **Não foi testado:** Python 3.11 e 3.12; Linux e macOS; logs de servidor real em uso; OpenSSH com `sshd-session` em servidor de verdade; arquivos perto de 50 MB; execuções simultâneas.
