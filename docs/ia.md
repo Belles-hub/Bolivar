@@ -6,7 +6,7 @@
 
 ## O que é enviado
 
-Não vão linhas brutas do log. Vão campos escolhidos de cada alerta: regra, prioridade da regra, IP (apelidado), total de falhas, quantas linhas são só exemplo, alertas relacionados do mesmo IP (calculados pelas regras), primeiro e último horário, número de usuários distintos, até 6 eventos (linha, horário, resultado, usuário apelidado, se o usuário era inexistente) e a lista de técnicas MITRE permitidas para a regra. Portas, PIDs, nome do servidor e o texto original das linhas não são enviados. Os horários são os reais. `--show-prompt` mostra tudo isso sem enviar.
+Não vão linhas brutas do log. Vão campos escolhidos de cada alerta: regra, prioridade da regra, IP (apelidado), total de falhas, quantas das linhas enviadas são falhas e quantas são sucesso, alertas relacionados do mesmo IP (calculados pelas regras), primeiro e último horário e a duração em segundos (calculada pelas regras), número de usuários distintos, até 6 eventos (linha, horário, resultado, usuário apelidado, se o usuário era inexistente) e a lista de técnicas MITRE permitidas para a regra. Portas, PIDs, nome do servidor e o texto original das linhas não são enviados. Os horários são os reais. `--show-prompt` mostra tudo isso sem enviar.
 
 ## Confirmação
 
@@ -31,7 +31,7 @@ O log é tratado como entrada não confiável e pode ter texto escrito por quem 
 
 Se a resposta for recusada ou o provedor falhar, o alerta aparece sem explicação e a execução continua. Erros de rede são repetidos até `max_attempts`. Se a IA sugerir prioridade menor que a da regra, a sugestão aparece marcada como não verificada.
 
-**O que a validação não garante.** Ela confere formato e coerência com os dados enviados, não a verdade do texto. No experimento, 15 de 24 respostas contaram 6 falhas quando eram 7. A confiança informada pelo modelo não foi calibrada e não é probabilidade.
+**O que a validação não garante.** Ela confere formato e coerência com os dados enviados, não a verdade do texto. No experimento, 15 de 24 respostas contaram 6 falhas quando eram 7 (medido antes da correção de 01/12/2026; ver [avaliacao.md](avaliacao.md)). A confiança informada pelo modelo não foi calibrada e não é probabilidade.
 
 ## Auditoria
 

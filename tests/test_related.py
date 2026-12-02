@@ -36,8 +36,21 @@ def test_the_note_goes_to_the_prompt_with_the_alias_only() -> None:
 
 
 def test_prompt_says_totals_and_how_many_lines_are_examples() -> None:
-    assert sent()[0]["linhas_mostradas"] == "8 falhas no total; 6 linhas de exemplo mostradas"
+    assert sent()[0]["linhas_mostradas"] == (
+        "8 falhas no total; mostradas 6 linhas de falha e 0 de sucesso")
     assert len(sent()[0]["eventos"]) == 6
+
+
+def test_prompt_counts_the_success_line_apart_and_gives_the_duration() -> None:
+    for data, alert in zip(sent(), ALERTS):
+        shown = data["eventos"]
+        successes = sum(e["resultado"] == "sucesso" for e in shown)
+        assert data["linhas_mostradas"] == (
+            f"{alert.failures} falhas no total; mostradas "
+            f"{len(shown) - successes} linhas de falha e {successes} de sucesso")
+        assert data["duracao_segundos"] == round(
+            (alert.events[-1].timestamp - alert.events[0].timestamp).total_seconds())
+    assert any(e["resultado"] == "sucesso" for e in sent()[2]["eventos"])
 
 
 def test_screen_shows_the_note_and_the_uncalibrated_confidence() -> None:

@@ -172,6 +172,37 @@ Uma execução, feita pelo autor do projeto com o exemplo sintético (3 alertas)
 Depois dessa execução, o prompt passou a informar os alertas relacionados do mesmo IP (calculados
 pelas regras) e quantas linhas são só exemplo.
 
+## Correção dos números citados pela IA (01/12/2026)
+
+Na demonstração em vídeo, a IA errou dois números: "8 tentativas em 6 segundos" (o real é 14 s,
+de 10:14:02 a 10:14:16) e "após 5 tentativas falhas" (a regra conta 6). Suspeita: o campo
+`linhas_mostradas` ("6 falhas no total; 6 linhas de exemplo mostradas") somava o login
+bem-sucedido às linhas de falha. Além disso, no alerta 2 a IA ignorou o alerta relacionado.
+
+O que mudou, sem tocar em regras, limites nem métricas:
+
+- novo campo `duracao_segundos`, calculado pelas regras (último menos primeiro evento);
+- `linhas_mostradas` agora diz, por exemplo, "6 falhas no total; mostradas 5 linhas de falha e
+  1 de sucesso";
+- instrução do prompt: usar os números dos campos, sem calcular contagens nem durações, e citar
+  `alertas_relacionados` em `observacao` ou `proximo_passo`;
+- teste novo em `tests/test_related.py` (contagem de falha e sucesso, e duração).
+
+**Resultado, uma execução com `--ai groq` no log sintético `data/samples/auth_sample.log`:**
+
+| Alerta | O que a IA disse | Real | Confere |
+|---|---|---|---|
+| 1 | "8 tentativas falhas em 14 s", 5 usuários | 8 falhas, 14 s, 5 usuários | sim |
+| 2 | "6 tentativas falhas em 10 segundos"; cita o login aceito do alerta 3 | 6 falhas, 10 s; alerta 3 relacionado | sim |
+| 3 | "6 tentativas de login em 13 s, 5 falhas seguidas e um sucesso"; cita o alerta relacionado | 6 falhas + 1 sucesso, 13 s | **parcial**: 13 s correto; "5 falhas" erra (são 6; 5 são as linhas mostradas) e "6 tentativas" ignora o sucesso |
+
+Os dois erros do vídeo (14 s e a duração) sumiram e o alerta relacionado foi citado nos alertas 2 e
+3, mas **o alerta 3 ainda tem uma contagem errada**. É uma execução só, a temperatura e o modelo
+são os do experimento abaixo: não prova que o problema acabou.
+
+**A taxa de 15 de 24 contagens erradas (experimento abaixo) foi medida ANTES desta correção** e
+não foi refeita. Ela não vale para o prompt atual.
+
 ## Experimento de prompt injection com modelo real
 
 Roteiro e critérios em `data/experimentos/injecao.py`, commitados antes de rodar. Respostas na

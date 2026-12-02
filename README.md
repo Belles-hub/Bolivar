@@ -25,7 +25,7 @@ Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. 
       ...
       31: Nov 28 11:02:43 lab sshd[1206]: Accepted password for deploy from 203.0.113.45 port 41012 ssh2
     Explicação da IA (pode errar; confira nas evidências):
-      Observação: Múltiplas tentativas falhas de login SSH seguidas de sucesso ...
+      Observação: O IP ... realizou 6 tentativas de login em 13 s, 5 falhas seguidas e um sucesso ...
       MITRE ATT&CK: T1110.001 Brute Force: Password Guessing
       Confiança declarada pela IA (não calibrada): 90%
     Ações propostas (nada é executado por este programa):
@@ -77,7 +77,7 @@ Casos rotulados por quem escreveu as regras (um assistente de IA, a pedido da au
 
 - O recall da força bruta é de 40%. Ataque lento, rajada curta ou distribuído por vários IPs não é detectado.
 - Senha esquecida, script com senha antiga e rede compartilhada geram alarme falso.
-- A validação da IA confere formato, não a verdade: 15 de 24 respostas erraram uma contagem.
+- A validação da IA confere formato, não a verdade: 15 de 24 respostas erraram uma contagem (medido antes de o programa enviar a duração e separar falhas de sucessos; depois disso, o exemplo acima ainda errou uma contagem).
 - Quem controla o arquivo de log pode forjar eventos.
 
 **Não foi testado:** Python 3.11 e 3.12; Linux e macOS; logs de servidor real em uso; OpenSSH com `sshd-session` em servidor de verdade; arquivos perto de 50 MB; execuções simultâneas.

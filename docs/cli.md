@@ -34,7 +34,7 @@ Uma ação desconhecida é erro, não é permitida por padrão. Modelo de ameaç
 Rode dentro do `.venv`; com o Python global, a coleta falha por falta das dependências.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest                       # 136 testes
+.\.venv\Scripts\python.exe -m pytest                       # 137 testes
 .\.venv\Scripts\python.exe -m bolivar.evaluation testar    # métricas do conjunto de teste
 .\.venv\Scripts\python.exe -m bolivar.evaluation calibrar  # calibração
 ```

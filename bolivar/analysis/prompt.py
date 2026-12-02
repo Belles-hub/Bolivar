@@ -25,9 +25,11 @@ REGRAS
 6. "tecnica_mitre" é um dos códigos de "tecnicas_permitidas".
 7. Você não executa nada. A recomendação é uma proposta para uma pessoa avaliar.
 
-8. "linhas_mostradas" diz quantas falhas houve e quantas linhas são só exemplo.
+8. Use os números dos campos ("total_de_falhas", "duracao_segundos"); não calcule contagens
+   nem durações. "linhas_mostradas" diz quantas falhas houve e quantas linhas são só exemplo.
 9. "alertas_relacionados" vem de uma regra fixa e fala de outros alertas do mesmo IP.
-   Leve em conta, mas não cite linhas deles.
+   Se houver alertas_relacionados, cite-os em "observacao" ou "proximo_passo",
+   mas não cite linhas deles.
 
 Responda SOMENTE com um objeto JSON, em português, com exatamente estes campos:
 {"observacao": texto, "evidencias": [números de linha], "interpretacao": texto,
@@ -57,6 +59,8 @@ def select_events(alert: Alert, limit: int) -> list[AuthEvent]:
 def build_prompt(alert: Alert, settings: AiSettings, anonymizer: Anonymizer | None = None,
                  related: list[Related] | None = None) -> Prompt:
     events = select_events(alert, settings.max_evidence_lines)
+    shown_successes = sum(event.success for event in events)
+    shown_failures = len(events) - shown_successes
     anonymizer = anonymizer or Anonymizer()
     aliases: dict[str, str] = {}
 
@@ -74,11 +78,13 @@ def build_prompt(alert: Alert, settings: AiSettings, anonymizer: Anonymizer | No
         "prioridade_da_regra": alert.base_priority,
         "ip": ip,
         "total_de_falhas": alert.failures,
-        "linhas_mostradas": f"{alert.failures} falhas no total; "
-                            f"{len(events)} linhas de exemplo mostradas",
+        "linhas_mostradas": f"{alert.failures} falhas no total; mostradas "
+                            f"{shown_failures} linhas de falha e {shown_successes} de sucesso",
         "alertas_relacionados": [item.note(ip) for item in related or []],
         "primeiro_evento": alert.events[0].timestamp.isoformat(),
         "ultimo_evento": alert.events[-1].timestamp.isoformat(),
+        "duracao_segundos": round(
+            (alert.events[-1].timestamp - alert.events[0].timestamp).total_seconds()),
         "usuarios_distintos": len(alert.users),
         "eventos": [{
             "linha": event.line_number,
