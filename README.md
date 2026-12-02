@@ -35,7 +35,9 @@ Lê um `auth.log`, aponta o que olhar primeiro e em quais linhas está a prova. 
 
 Página de demonstração, com a saída gravada de uma execução real (log sintético, não é ao vivo): [docs/demo/index.html](docs/demo/index.html).
 
-<!-- CAPTURA DE TELA: coloque aqui a imagem, por exemplo ![Demonstração](docs/demo/captura.png) -->
+![Saída do Bolívar com 3 alertas sobre o log sintético de exemplo, sem IA](docs/demo/captura.png)
+
+Execução sem IA no log sintético do repositório: a detecção vem só das regras.
 
 Duas regras (`brute_force_ssh`: 5 falhas em 300 s; `success_after_failures`: login aceito após 6 falhas em 600 s). A mesma entrada gera sempre os mesmos alertas, com ou sem IA. Limites e detalhes: [docs/configuracao.md](docs/configuracao.md).
 
