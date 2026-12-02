@@ -88,11 +88,13 @@ Casos rotulados por quem escreveu as regras (um assistente de IA, a pedido da au
 
 A IA só explica, em texto, alertas que as regras já geraram. Fica desligada por padrão: sem `--ai groq`, nada sai do computador. Antes de enviar, o programa mostra o conteúdo e pede confirmação; IPs e usuários vão como apelidos, e a resposta é validada. Os dados vão a um serviço externo (Groq). Detalhes (o que é enviado, prompt injection, validação, auditoria, privacidade): [docs/ia.md](docs/ia.md).
 
-<!--
 ## Sobre este projeto
 
-A SER ESCRITO PELA IZABELLE
--->
+Sou Izabelle, estudante de Cibersegurança. Este é meu primeiro projeto de cibersegurança. Comecei com um assistente para Windows (tag `v0-windows-app`) e o refiz como uma ferramenta menor e mais fácil de verificar: poucas regras, resultado reproduzível e a IA só como apoio.
+
+Escolhi medir e mostrar o que não funciona (recall de 40%, erros de contagem da IA) em vez de esconder. O que mais me interessou foi decidir o que a IA pode e não pode fazer: ela explica, as regras decidem, e nada é executado sem aprovação.
+
+Ainda não testei com logs de um servidor real, e as métricas vêm de dados sintéticos. Trato o projeto como estudo, não como ferramenta de produção.
 
 ## Roadmap
 
@@ -102,11 +104,5 @@ A SER ESCRITO PELA IZABELLE
 - Correlação por usuário.
 
 Visão de longo prazo: [docs/vision.md](docs/vision.md).
-
-## Transparência
-
-Este projeto foi desenvolvido com assistência de IA (Claude, da Anthropic). Eu reviso e respondo pelo código e pelos textos.
-
-O nome é inspirado no personagem Bolívar Trask, dos quadrinhos da Marvel. Este projeto é independente, educacional, sem vínculo, patrocínio ou aprovação da Marvel, e não usa imagens nem material dela.
 
 Licença: [MIT](LICENSE).
